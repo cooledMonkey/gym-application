@@ -1,0 +1,19 @@
+server:
+  port: 8081
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/java_course_work
+    username: postgres
+    password: 123
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+      #ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        connection:
+          charSet: UTF-8
+          characterEncoding: UTF-8
+          useUnicode: true
