@@ -1,5 +1,7 @@
 package com.example.course_work.service.impl;
 
+import com.example.course_work.dto.TrainerRequest;
+import com.example.course_work.dto.TrainerResponse;
 import com.example.course_work.model.Trainer;
 import com.example.course_work.repository.TrainerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,5 +32,22 @@ public class TrainerService {
     }
 
     public void delete(Long id){trainerRepository.deleteById(id);}
+
+    public TrainerResponse trainerToTrainerResponse(Trainer trainer){
+        return new TrainerResponse(trainer.getFirstName()
+                , trainer.getLastName(), trainer.getPatronymic(), trainer.getEmail()
+                , trainer.getPhoneNumber(), trainer.getBirthDate());
+    }
+
+    public Trainer trainerRequestToTrainer(TrainerRequest trainerRequest){
+        Trainer trainer = new Trainer();
+        trainer.setFirstName(trainerRequest.getFirstName());
+        trainer.setLastName(trainerRequest.getLastName());
+        trainer.setPatronymic(trainerRequest.getPatronymic());
+        trainer.setEmail(trainerRequest.getEmail());
+        trainer.setPhoneNumber(trainerRequest.getPhoneNumber());
+        trainer.setBirthDate(trainerRequest.getBirthDate());
+        return trainer;
+    }
 
 }

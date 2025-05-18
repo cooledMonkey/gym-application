@@ -1,7 +1,5 @@
 package com.example.course_work.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -16,7 +14,7 @@ import java.util.List;
 @Table(name = "trainers")
 public class Trainer {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "trainer_id")
     private Long trainerId;
 
@@ -40,4 +38,11 @@ public class Trainer {
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "activityTypeId")
     private List<ActivityType> activityTypes;
+
+    @PreRemove
+    public void checkReviewAssociationBeforeRemoval() {
+        if (!this.activityTypes.isEmpty()) {
+            throw new RuntimeException("Can't remove a trainer that has activity types.");
+        }
+    }
 }

@@ -1,6 +1,6 @@
 
-INSERT INTO trainers (trainer_id,first_name, last_name, patronymic, email, phone_number, birth_date) VALUES (1, 'Jane', 'Petrova', 'Sergeevna', 'sportdiva@mail.ru', '79634799112', '1998.12.06');
-INSERT INTO trainers (trainer_id, first_name, last_name, patronymic, email, phone_number, birth_date) VALUES (2, 'Aidar', 'Saitgaleev', 'Evgenevich', 'aidar4ik@gmail.com', '79621492004', '2000.08.01');
+INSERT INTO trainers (first_name, last_name, patronymic, email, phone_number, birth_date) VALUES ('Jane', 'Petrova', 'Sergeevna', 'sportdiva@mail.ru', '79634799112', '1998.12.06');
+INSERT INTO trainers (first_name, last_name, patronymic, email, phone_number, birth_date) VALUES ('Aidar', 'Saitgaleev', 'Evgenevich', 'aidar4ik@gmail.com', '79621492004', '2000.08.01');
 
 INSERT INTO activity_types (name, trainer_id) VALUES ('Hatha Yoga', 2);
 INSERT INTO activity_types (name, trainer_id) VALUES ('Ashtanga Vinyasa Yoga', 2);

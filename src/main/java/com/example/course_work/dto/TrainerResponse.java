@@ -16,5 +16,4 @@ public class TrainerResponse {
     private String email;
     private String phoneNumber;
     private Date birthDate;
-    private Long clubCardId;
 }
