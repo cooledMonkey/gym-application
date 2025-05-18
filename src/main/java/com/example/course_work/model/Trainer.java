@@ -1,5 +1,6 @@
 package com.example.course_work.model;
 
+import com.example.course_work.exeption.ObjectRemovalDenied;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -42,7 +43,7 @@ public class Trainer {
     @PreRemove
     public void checkReviewAssociationBeforeRemoval() {
         if (!this.activityTypes.isEmpty()) {
-            throw new RuntimeException("Can't remove a trainer that has activity types.");
+            throw new ObjectRemovalDenied();
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.example.course_work.model;
 
+import com.example.course_work.exeption.ObjectRemovalDenied;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
@@ -32,7 +33,7 @@ public class ActivityType {
     @PreRemove
     public void checkReviewAssociationBeforeRemoval() {
         if (!this.memberships.isEmpty()) {
-            throw new RuntimeException("Can't remove an activity that has memberships.");
+            throw new ObjectRemovalDenied();
         }
     }
 }
