@@ -7,11 +7,11 @@ INSERT INTO activity_types (activity_type_id, name, trainer_id) VALUES (2, 'Asht
 INSERT INTO activity_types (activity_type_id, name, trainer_id) VALUES (3, 'Step aerobics', 1);
 INSERT INTO activity_types (activity_type_id, name, trainer_id) VALUES (4, 'Zumba', 1);
 
-INSERT INTO memberships (membership_id, cost, sessions_number, activity_type_id) VALUES (1, 10000, 12, 1);
-INSERT INTO memberships (membership_id, cost, sessions_number, activity_type_id) VALUES (2, 18500, 24, 1);
-INSERT INTO memberships (membership_id, cost, sessions_number, activity_type_id) VALUES (3, 4000, 4, 4);
-INSERT INTO memberships (membership_id, cost, sessions_number, activity_type_id) VALUES (4, 3000, 4, 2);
-INSERT INTO memberships (membership_id, cost, sessions_number, activity_type_id) VALUES (5, 6000, 10, 3);
+INSERT INTO memberships (cost, sessions_number, activity_type_id) VALUES (10000, 12, 1);
+INSERT INTO memberships (cost, sessions_number, activity_type_id) VALUES (18500, 24, 1);
+INSERT INTO memberships (cost, sessions_number, activity_type_id) VALUES (4000, 4, 4);
+INSERT INTO memberships (cost, sessions_number, activity_type_id) VALUES (3000, 4, 2);
+INSERT INTO memberships (cost, sessions_number, activity_type_id) VALUES (6000, 10, 3);
 
 INSERT INTO club_cards (club_card_id, personal_discount, sessions_left, membership_id) VALUES(1, 0, 9, 1);
 INSERT INTO club_cards (club_card_id, personal_discount, sessions_left, membership_id) VALUES(2, 0.1, 23, 2);

@@ -1,6 +1,7 @@
 package com.example.course_work.service.impl;
 
-import com.example.course_work.dto.MembershipActivityTypeTrainerDto;
+import com.example.course_work.dto.MembershipInfoDto;
+import com.example.course_work.dto.MembershipRequest;
 import com.example.course_work.dto.MembershipResponse;
 import com.example.course_work.exeption.ActivityTypeNotFoundException;
 import com.example.course_work.model.ActivityType;
@@ -41,20 +42,33 @@ public class MembershipService {
 
     public void delete(Long id){membershipRepository.deleteById(id);}
 
-    public List<MembershipActivityTypeTrainerDto> getMembershipsInfo(){
+    public List<MembershipInfoDto> getMembershipsInfo(){
         return membershipRepository.getMembershipFullInfo();
     }
 
-    public MembershipResponse membershipToMembershipDto(Membership membership){
+    public MembershipResponse membershipToMembershipResponse(Membership membership){
         return new MembershipResponse(membership.getMembershipId(), membership.getActivityType().getActivityTypeId()
         , membership.getCost(), membership.getSessionsNumber());
+    }
+
+    public Membership membershipRequestToMembership(MembershipRequest membershipRequest){
+        Optional<ActivityType> optionalActivityType = activityTypeRepository.findById(membershipRequest.getActivityTypeId());
+        return optionalActivityType.map(activityType -> {
+            Membership membership = new Membership();
+            //membership.setMembershipId(membershipRequest.getMembershipId());
+            membership.setCost(membershipRequest.getCost());
+            membership.setSessionsNumber(membershipRequest.getSessionsNumber());
+            membership.setActivityType(activityType);
+            //membership.setClubCards(List.of());
+            return membership;
+        }).orElseThrow(() -> new ActivityTypeNotFoundException(membershipRequest.getActivityTypeId()));
     }
 
     public Membership membershipDtoToMembership(MembershipResponse membershipResponse){
         Optional<ActivityType> optionalActivityType = activityTypeRepository.findById(membershipResponse.getActivityTypeId());
         return optionalActivityType.map(activityType -> {
             Membership membership = new Membership();
-            membership.setMembershipId(membershipResponse.getMembershipId());
+            //membership.setMembershipId(membershipResponse.getMembershipId());
             membership.setCost(membershipResponse.getCost());
             membership.setSessionsNumber(membershipResponse.getSessionsNumber());
             membership.setActivityType(activityType);

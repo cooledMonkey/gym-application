@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class MembershipActivityTypeTrainerDto {
+public class MembershipInfoDto {
     private String name;
     private String lastName;
     private String firstName;
