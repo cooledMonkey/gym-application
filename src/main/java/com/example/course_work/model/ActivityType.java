@@ -1,5 +1,7 @@
 package com.example.course_work.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,5 +27,6 @@ public class ActivityType {
     private Trainer trainerId;
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "membershipId")
+    @JsonIgnore
     private List<Membership> memberships;
 }

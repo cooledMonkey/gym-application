@@ -1,5 +1,8 @@
 package com.example.course_work.model;
 
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Check;
@@ -23,7 +26,7 @@ public class Membership {
     @JoinColumn(name = "activity_type_id")
     private ActivityType activityType;
 
-    @OneToMany(mappedBy = "membership")
+    @OneToMany(mappedBy = "membership", fetch = FetchType.LAZY)
     private List<ClubCard> clubCards;
 
     @Column(nullable = false)

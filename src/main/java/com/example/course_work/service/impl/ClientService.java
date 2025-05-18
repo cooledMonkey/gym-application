@@ -1,31 +1,35 @@
 package com.example.course_work.service.impl;
 
+import com.example.course_work.dto.ClientResponse;
+import com.example.course_work.exeption.ClubCardNotFoundException;
 import com.example.course_work.model.Client;
+import com.example.course_work.model.ClubCard;
 import com.example.course_work.repository.ClientRepository;
+import com.example.course_work.repository.ClubCardRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ClientService {
 
     private final ClientRepository clientRepository;
+    private final ClubCardRepository clubCardRepository;
 
     @Autowired
-    public ClientService(ClientRepository clientRepository){this.clientRepository = clientRepository;}
-
-    public List<Client> findAll(){
-        return clientRepository.findAll();
+    public ClientService(ClientRepository clientRepository, ClubCardRepository
+            clubCardRepository){
+        this.clientRepository = clientRepository;
+        this.clubCardRepository = clubCardRepository;
     }
 
-    public Client findById(Long id){
-        return clientRepository.findById(id).orElse(null);
-    }
+    public List<Client> findAll(){return clientRepository.findAll();}
 
-    public Client save(Client client){
-        return clientRepository.save(client);
-    }
+    public Client findById(Long id){return clientRepository.findById(id).orElse(null);}
+
+    public Client save(Client client){return clientRepository.save(client);}
 
     public Client update(Long id, Client updatedClient){
         if (!clientRepository.existsById(id)){
@@ -35,11 +39,32 @@ public class ClientService {
         return clientRepository.save(updatedClient);
     }
 
-    public void deleteById(Long id){
-        clientRepository.deleteById(id);
+    public void deleteById(Long id){clientRepository.deleteById(id);}
+
+    public List<Client> findClientsWithZeroSessions(){return clientRepository.findClientsWithZeroSessions();}
+
+    public Client clientResponseToClient(ClientResponse clientResponse){
+        Optional<ClubCard> optionalClubCard = clubCardRepository
+                .findById(clientResponse.getClubCardId());
+        return optionalClubCard.map((x) -> {
+            Client client = new Client();
+            client.setClientId(client.getClientId());
+            client.setFirstName(clientResponse.getFirstName());
+            client.setLastName(clientResponse.getLastName());
+            client.setPatronymic(clientResponse.getPatronymic());
+            client.setEmail(clientResponse.getEmail());
+            client.setPhoneNumber(clientResponse.getPhoneNumber());
+            client.setBirthDate(clientResponse.getBirthDate());
+            client.setClubCard(x); // Установить связь
+            clientRepository.save(client);
+            return client;
+        }).orElseThrow(() ->
+                new ClubCardNotFoundException(clientResponse.getClubCardId()));
     }
 
-    public List<Client> findClientsWithZeroSessions(){
-        return clientRepository.findClientsWithZeroSessions();
+    public ClientResponse clientToClientResponse(Client client){
+        return new ClientResponse(client.getFirstName()
+        , client.getLastName(), client.getPatronymic(), client.getEmail()
+        , client.getPhoneNumber(), client.getBirthDate(), client.getClubCard().getClubCardId());
     }
 }

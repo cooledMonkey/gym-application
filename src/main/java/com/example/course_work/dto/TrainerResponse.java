@@ -1,5 +1,6 @@
 package com.example.course_work.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -7,13 +8,13 @@ import java.util.Date;
 
 @Getter
 @Setter
-public class ClientDto {
+@AllArgsConstructor
+public class TrainerResponse {
     private String firstName;
     private String lastName;
     private String patronymic;
     private String email;
     private String phoneNumber;
     private Date birthDate;
-    private Long clubCardId; // Добавлено!
-    // Геттеры и сеттеры...
+    private Long clubCardId;
 }

@@ -1,11 +1,8 @@
 package com.example.course_work.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.Setter;
-import org.hibernate.annotations.LazyToOne;
-import org.hibernate.annotations.LazyToOneOption;
 
 import java.util.Date;
 
@@ -16,12 +13,8 @@ import java.util.Date;
 @Entity
 @Table(name = "clients")
 public class Client{
-//    @Version
-//    @JsonIgnore
-//    private Integer version;
-
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long clientId;
 
     @Column(name = "first_name", nullable = false)
@@ -44,7 +37,6 @@ public class Client{
 
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JoinColumn(name = "club_card_id")
-    @JsonIgnore
     private ClubCard clubCard;
 }
 
