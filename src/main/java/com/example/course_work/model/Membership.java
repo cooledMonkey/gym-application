@@ -17,7 +17,7 @@ public class Membership {
     @Column(name = "membership_id")
     private Long membershipId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.REMOVE)
     @JoinColumn(name = "activity_type_id")
     private ActivityType activityType;
 

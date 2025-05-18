@@ -2,10 +2,10 @@
 INSERT INTO trainers (trainer_id,first_name, last_name, patronymic, email, phone_number, birth_date) VALUES (1, 'Jane', 'Petrova', 'Sergeevna', 'sportdiva@mail.ru', '79634799112', '1998.12.06');
 INSERT INTO trainers (trainer_id, first_name, last_name, patronymic, email, phone_number, birth_date) VALUES (2, 'Aidar', 'Saitgaleev', 'Evgenevich', 'aidar4ik@gmail.com', '79621492004', '2000.08.01');
 
-INSERT INTO activity_types (activity_type_id, name, trainer_id) VALUES (1, 'Hatha Yoga', 2);
-INSERT INTO activity_types (activity_type_id, name, trainer_id) VALUES (2, 'Ashtanga Vinyasa Yoga', 2);
-INSERT INTO activity_types (activity_type_id, name, trainer_id) VALUES (3, 'Step aerobics', 1);
-INSERT INTO activity_types (activity_type_id, name, trainer_id) VALUES (4, 'Zumba', 1);
+INSERT INTO activity_types (name, trainer_id) VALUES ('Hatha Yoga', 2);
+INSERT INTO activity_types (name, trainer_id) VALUES ('Ashtanga Vinyasa Yoga', 2);
+INSERT INTO activity_types (name, trainer_id) VALUES ('Step aerobics', 1);
+INSERT INTO activity_types (name, trainer_id) VALUES ('Zumba', 1);
 
 INSERT INTO memberships (cost, sessions_number, activity_type_id) VALUES (10000, 12, 1);
 INSERT INTO memberships (cost, sessions_number, activity_type_id) VALUES (18500, 24, 1);

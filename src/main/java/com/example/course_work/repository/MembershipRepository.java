@@ -12,7 +12,7 @@ import java.util.List;
 public interface MembershipRepository extends JpaRepository<Membership, Long> {
     @Query("SELECT NEW com.example.course_work.dto.MembershipInfoDto(at.name, t.lastName, t.firstName, t.patronymic, " +
             "m.cost, m.sessionsNumber) FROM Membership m JOIN m.activityType at " +
-            "JOIN at.trainerId t")
+            "JOIN at.trainer t")
     List<MembershipInfoDto> getMembershipFullInfo();
 
 //    @Query("SELECT at.name, t.lastName, t.firstName, t.patronymic, " +

@@ -1,7 +1,6 @@
 package com.example.course_work.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -15,7 +14,7 @@ import java.util.List;
 @Table(name = "activity_types")
 public class ActivityType {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "activity_type_id")
     private Long activityTypeId;
 
@@ -24,9 +23,16 @@ public class ActivityType {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "trainer_id")
-    private Trainer trainerId;
+    private Trainer trainer;
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "membershipId")
     @JsonIgnore
     private List<Membership> memberships;
+
+    @PreRemove
+    public void checkReviewAssociationBeforeRemoval() {
+        if (!this.memberships.isEmpty()) {
+            throw new RuntimeException("Can't remove an activity that has memberships.");
+        }
+    }
 }
