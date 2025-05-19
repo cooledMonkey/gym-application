@@ -1,4 +1,4 @@
-package com.example.course_work.exeption;
+package com.example.course_work.exception;
 
 public class TrainerNotFoundException extends RuntimeException{
     public TrainerNotFoundException(Long id){

@@ -1,6 +1,6 @@
-package com.example.course_work.controller;
+package com.example.course_work.exception;
 
-import com.example.course_work.exeption.*;
+import com.example.course_work.controller.ExceptionResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

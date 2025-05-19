@@ -3,7 +3,7 @@ package com.example.course_work.service.impl;
 import com.example.course_work.dto.MembershipInfoDto;
 import com.example.course_work.dto.MembershipRequest;
 import com.example.course_work.dto.MembershipResponse;
-import com.example.course_work.exeption.ActivityTypeNotFoundException;
+import com.example.course_work.exception.ActivityTypeNotFoundException;
 import com.example.course_work.model.ActivityType;
 import com.example.course_work.model.Membership;
 import com.example.course_work.repository.ActivityTypeRepository;

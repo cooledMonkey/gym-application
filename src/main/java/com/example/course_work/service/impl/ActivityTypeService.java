@@ -2,7 +2,7 @@ package com.example.course_work.service.impl;
 
 import com.example.course_work.dto.ActivityTypeRequest;
 import com.example.course_work.dto.ActivityTypeResponse;
-import com.example.course_work.exeption.TrainerNotFoundException;
+import com.example.course_work.exception.TrainerNotFoundException;
 import com.example.course_work.model.ActivityType;
 import com.example.course_work.model.Trainer;
 import com.example.course_work.repository.ActivityTypeRepository;

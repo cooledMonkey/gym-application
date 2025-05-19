@@ -1,6 +1,6 @@
 package com.example.course_work.model;
 
-import com.example.course_work.exeption.ObjectRemovalDenied;
+import com.example.course_work.exception.ObjectRemovalDenied;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;

@@ -1,7 +1,7 @@
 package com.example.course_work.service.impl;
 
 import com.example.course_work.dto.ClientResponse;
-import com.example.course_work.exeption.ClubCardNotFoundException;
+import com.example.course_work.exception.ClubCardNotFoundException;
 import com.example.course_work.model.Client;
 import com.example.course_work.model.ClubCard;
 import com.example.course_work.repository.ClientRepository;
@@ -35,8 +35,14 @@ public class ClientService {
         if (!clientRepository.existsById(id)){
             throw new IllegalArgumentException("Client not found with id: " + id);
         }
-        updatedClient.setClientId(id);
-        return clientRepository.save(updatedClient);
+        Client client = findById(id);
+        client.setFirstName(updatedClient.getFirstName());
+        client.setLastName(updatedClient.getLastName());
+        client.setPatronymic(updatedClient.getPatronymic());
+        client.setEmail(updatedClient.getEmail());
+        client.setPhoneNumber(updatedClient.getPhoneNumber());
+        client.setBirthDate(updatedClient.getBirthDate());
+        return clientRepository.save(client);
     }
 
     public void deleteById(Long id){clientRepository.deleteById(id);}
@@ -48,7 +54,7 @@ public class ClientService {
                 .findById(clientResponse.getClubCardId());
         return optionalClubCard.map((x) -> {
             Client client = new Client();
-            client.setClientId(client.getClientId());
+            //client.setClientId(client.getClientId());
             client.setFirstName(clientResponse.getFirstName());
             client.setLastName(clientResponse.getLastName());
             client.setPatronymic(clientResponse.getPatronymic());
