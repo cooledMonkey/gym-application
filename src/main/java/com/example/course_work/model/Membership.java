@@ -10,7 +10,7 @@ import org.hibernate.annotations.Check;
 @AllArgsConstructor
 @Entity
 @Table(name = "memberships")
-@Check(constraints = "cost > 0")
+@Check(constraints = "cost >= 0 AND sessions_number >= 0")
 public class Membership {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -2,6 +2,7 @@ package com.example.course_work.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Check;
 
 @Entity
 @Getter
@@ -9,6 +10,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "club_cards")
+@Check(constraints = "personal_discount >= 0 AND personal_discount <= 0.25")
 public class ClubCard {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
