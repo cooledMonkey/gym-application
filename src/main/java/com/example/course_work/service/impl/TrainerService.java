@@ -2,6 +2,7 @@ package com.example.course_work.service.impl;
 
 import com.example.course_work.dto.TrainerRequest;
 import com.example.course_work.dto.TrainerResponse;
+import com.example.course_work.exception.TrainerNotFoundException;
 import com.example.course_work.model.Trainer;
 import com.example.course_work.repository.TrainerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,18 +18,25 @@ public class TrainerService {
     @Autowired
     public TrainerService(TrainerRepository trainerRepository){this.trainerRepository = trainerRepository;}
 
-    public List<Trainer> findAll(){return trainerRepository.findAll();}
+    public List<TrainerResponse> findAll(){
+        return trainerRepository.findAll().stream().map(this::trainerToTrainerResponse).toList();
+    }
 
-    public Trainer findById(Long id){return trainerRepository.findById(id).orElse(null);}
+    public TrainerResponse findById(Long id){
+        return trainerToTrainerResponse(trainerRepository.findById(id).orElseThrow(() ->
+                new TrainerNotFoundException(id)));}
 
-    public Trainer save(Trainer trainer){return trainerRepository.save(trainer);}
+    public TrainerResponse save(TrainerRequest trainerRequest){
+        return trainerToTrainerResponse(trainerRepository.save(trainerRequestToTrainer(trainerRequest)));
+    }
 
-    public Trainer update(Long id, Trainer trainer){
+    public TrainerResponse update(Long id, TrainerRequest trainerRequest){
         if(!trainerRepository.existsById(id)){
             throw new IllegalArgumentException("Trainer not found with id: " + id);
         }
+        Trainer trainer = trainerRequestToTrainer(trainerRequest);
         trainer.setTrainerId(id);
-        return trainerRepository.save(trainer);
+        return trainerToTrainerResponse(trainerRepository.save(trainer));
     }
 
     public void delete(Long id){trainerRepository.deleteById(id);}

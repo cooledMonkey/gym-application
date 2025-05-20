@@ -1,13 +1,14 @@
 package com.example.course_work.model;
 
 import com.example.course_work.exception.ObjectRemovalDenied;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 @Entity
@@ -41,8 +42,9 @@ public class Trainer {
     @Column(unique = true, nullable = false)
     private String phoneNumber;
 
+    @JsonFormat(pattern = "yyyy-MM-dd")
     @Column(name = "birth_date")
-    private Date birthDate;
+    private LocalDate birthDate;
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "activityTypeId")
     private List<ActivityType> activityTypes;

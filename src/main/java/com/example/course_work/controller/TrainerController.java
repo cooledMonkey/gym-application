@@ -23,29 +23,27 @@ public class TrainerController {
 
     @GetMapping("/")
     public ResponseEntity<List<TrainerResponse>> getTrainers(){
-        return ResponseEntity.ok(trainerService.findAll().stream()
-                .map(trainerService::trainerToTrainerResponse).toList());
+        return ResponseEntity.ok(trainerService.findAll());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<TrainerResponse> getTrainerById(@PathVariable Long id){
-        return ResponseEntity.ok(trainerService.trainerToTrainerResponse(trainerService.findById(id)));
+        return ResponseEntity.ok(trainerService.findById(id));
     }
 
     @PostMapping("/")
+    @ResponseStatus(value = HttpStatus.CREATED)
     public ResponseEntity<TrainerResponse> createTrainer(@RequestBody TrainerRequest trainerRequest){
-        return ResponseEntity.ok(trainerService.trainerToTrainerResponse(trainerService
-                .save(trainerService.trainerRequestToTrainer(trainerRequest))));
+        return ResponseEntity.ok(trainerService.save(trainerRequest));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<TrainerResponse> updateTrainer(@PathVariable Long id, @RequestBody TrainerRequest trainerRequest){
-        return ResponseEntity.ok(trainerService.trainerToTrainerResponse(trainerService
-                .update(id, trainerService.trainerRequestToTrainer(trainerRequest))));
+        return ResponseEntity.ok(trainerService.update(id, trainerRequest));
     }
 
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @ResponseStatus(value = HttpStatus.NO_CONTENT)
     public void deleteTrainer(@PathVariable Long id){
         trainerService.delete(id);
     }
