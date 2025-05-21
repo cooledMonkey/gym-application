@@ -36,10 +36,11 @@ public class ClubCardController {
         return ResponseEntity.ok(clubCardService.clubCardToClubCardResponse(clubCard));
     }
 
-    @PostMapping("/")
-    public ResponseEntity<ClubCardResponse> createClubCard(@RequestBody ClubCardRequest clubCardRequest){
-        return ResponseEntity.ok(clubCardService.save(clubCardRequest));
-    }
+    //наверное не надо если создается с client одновременно
+//    @PostMapping("/")
+//    public ResponseEntity<ClubCardResponse> createClubCard(@RequestBody ClubCardRequest clubCardRequest){
+//        return ResponseEntity.ok(clubCardService.save(clubCardRequest));
+//    }
 
     @PutMapping("/{id}")
     public ResponseEntity<ClubCardResponse> updateClubCard(@PathVariable Long id, @RequestBody ClubCardRequest updatedClubCardRequest){

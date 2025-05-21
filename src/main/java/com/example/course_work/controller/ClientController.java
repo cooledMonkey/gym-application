@@ -2,6 +2,7 @@ package com.example.course_work.controller;
 
 import com.example.course_work.dto.ClientRequest;
 import com.example.course_work.dto.ClientResponse;
+import com.example.course_work.dto.RegisterClientRequest;
 import com.example.course_work.exception.ClientNotFoundException;
 import com.example.course_work.model.Client;
 import com.example.course_work.service.impl.ClientService;
@@ -14,8 +15,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
 
-
-//http://127.0.0.1:8081/api/clients/
 @RestController
 @RequestMapping("/api/clients")
 public class ClientController {
@@ -52,12 +51,10 @@ public class ClientController {
         return ResponseEntity.ok(clientsDto);
     }
 
-    //TODO create client request dto
-    @PostMapping("/")
+    @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    public ClientResponse createClient(@RequestBody ClientRequest clientclientRequest) {
-        Client addedClient = clientService.clientRequestToClient(clientclientRequest);
-        return clientService.clientToClientResponse(clientService.save(addedClient));
+    public ClientResponse registerClient(@RequestBody RegisterClientRequest registerClientRequest) {
+        return clientService.createClient(registerClientRequest);
     }
 
     @PutMapping("/{id}")
@@ -68,7 +65,6 @@ public class ClientController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteClient(@PathVariable Long id) {
-        clientService.deleteById(id);
+    public void deleteClient(@PathVariable Long id) {clientService.deleteById(id);
     }
 }
