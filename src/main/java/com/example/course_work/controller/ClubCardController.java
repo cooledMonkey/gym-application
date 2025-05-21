@@ -1,5 +1,6 @@
 package com.example.course_work.controller;
 
+import com.example.course_work.dto.ClubCardRequest;
 import com.example.course_work.dto.ClubCardResponse;
 import com.example.course_work.model.ClubCard;
 import com.example.course_work.service.impl.ClientService;
@@ -25,29 +26,29 @@ public class ClubCardController {
     @GetMapping("/")
     public ResponseEntity<List<ClubCardResponse>> getAllClubCard() {
         List<ClubCard> clubCards = clubCardService.findAll();
-        List<ClubCardResponse> clubCardDto = clubCards.stream().map(clubCardService::clubCardToClubCardDto).toList();
+        List<ClubCardResponse> clubCardDto = clubCards.stream().map(clubCardService::clubCardToClubCardResponse).toList();
         return ResponseEntity.ok(clubCardDto);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ClubCardResponse> getClubCardById(@PathVariable Long id){
         ClubCard clubCard = clubCardService.findById(id);
-        return ResponseEntity.ok(clubCardService.clubCardToClubCardDto(clubCard));
+        return ResponseEntity.ok(clubCardService.clubCardToClubCardResponse(clubCard));
     }
 
-//    @PostMapping("/")
-//    public ResponseEntity<ClubCard> createClubCard(@RequestBody ClubCardDto clubCardDto){
-//        clubCardService.save()
-//    }
+    @PostMapping("/")
+    public ResponseEntity<ClubCardResponse> createClubCard(@RequestBody ClubCardRequest clubCardRequest){
+        return ResponseEntity.ok(clubCardService.save(clubCardRequest));
+    }
 
-//    @PutMapping
-//    public ResponseEntity<ClubCardDto> updateClubCard(Long id, ClubCard updatedClubCard){
-//
-//    }
+    @PutMapping("/{id}")
+    public ResponseEntity<ClubCardResponse> updateClubCard(@PathVariable Long id, @RequestBody ClubCardRequest updatedClubCardRequest){
+        return ResponseEntity.ok(clubCardService.update(id, updatedClubCardRequest));
+    }
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteClubCard(Long id){
+    public void deleteClubCard(@PathVariable Long id){
         clubCardService.delete(id);
     }
 }

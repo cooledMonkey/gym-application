@@ -1,5 +1,6 @@
 package com.example.course_work.controller;
 
+import com.example.course_work.dto.ClientRequest;
 import com.example.course_work.dto.ClientResponse;
 import com.example.course_work.exception.ClientNotFoundException;
 import com.example.course_work.model.Client;
@@ -52,18 +53,18 @@ public class ClientController {
     }
 
     //TODO create client request dto
-//    @PostMapping("/")
-//    @ResponseStatus(HttpStatus.CREATED)
-//    public ClientResponse createClient(@RequestBody ClientResponse clientResponse) {
-//        Client addedClient = clientService.clientResponseToClient(clientResponse);
-//        return clientService.clientToClientResponse(clientService.save(addedClient));
-//    }
-//
-//    @PutMapping("/{id}")
-//    public ClientResponse updateClient(@PathVariable Long id, @RequestBody ClientResponse updateClientResponse) {
-//        return clientService.clientToClientResponse(clientService.update(
-//                id, clientService.clientResponseToClient(updateClientResponse)));
-//    }
+    @PostMapping("/")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ClientResponse createClient(@RequestBody ClientRequest clientclientRequest) {
+        Client addedClient = clientService.clientRequestToClient(clientclientRequest);
+        return clientService.clientToClientResponse(clientService.save(addedClient));
+    }
+
+    @PutMapping("/{id}")
+    public ClientResponse updateClient(@PathVariable Long id, @RequestBody ClientRequest updateClientRequest) {
+        return clientService.clientToClientResponse(clientService.update(
+                id, updateClientRequest));
+    }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

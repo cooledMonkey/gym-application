@@ -1,43 +1,77 @@
 package com.example.course_work.service.impl;
 
+import com.example.course_work.dto.ClubCardRequest;
 import com.example.course_work.dto.ClubCardResponse;
+import com.example.course_work.exception.MembershipNotFoundException;
 import com.example.course_work.model.ClubCard;
+import com.example.course_work.model.Membership;
 import com.example.course_work.repository.ClubCardRepository;
+import com.example.course_work.repository.MembershipRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ClubCardService {
     private final ClubCardRepository clubCardRepository;
+    private final MembershipRepository membershipRepository;
 
     @Autowired
-    public ClubCardService(ClubCardRepository clubCardRepository){this.clubCardRepository = clubCardRepository;}
+    public ClubCardService(ClubCardRepository clubCardRepository, MembershipRepository membershipRepository){
+        this.clubCardRepository = clubCardRepository;
+        this.membershipRepository = membershipRepository;
+    }
 
     public List<ClubCard> findAll(){return clubCardRepository.findAll();}
 
     public ClubCard findById(Long id){return clubCardRepository.findById(id).orElse(null);}
 
-    public ClubCard save(ClubCard clubCard){return clubCardRepository.save(clubCard);}
+    public ClubCardResponse save(ClubCardRequest clubCardRequest){
+        return clubCardToClubCardResponse(clubCardRepository.save(clubCardRequestToClubCard(clubCardRequest)));
+    }
 
-    public ClubCard update(Long id, ClubCard updatedClubCard){
+    public ClubCardResponse update(Long id, ClubCardRequest updatedClubCardRequest){
         if(!clubCardRepository.existsById(id)){
             throw new IllegalArgumentException("Club card not found with id: " + id);
         }
-        updatedClubCard.setClubCardId(id);
-        return clubCardRepository.save(updatedClubCard);
+        ClubCard clubCard = clubCardRequestToClubCard(updatedClubCardRequest);
+        clubCard.setClubCardId(id);
+        return clubCardToClubCardResponse(clubCardRepository.save(clubCard));
     }
 
     public void delete(Long id){clubCardRepository.deleteById(id);}
 
-//    public ClubCard clubCardDtoToClubCard(ClubCardDto clubCardDto){
-//        return new ClubCard(clubCardDto.getId(), clubCardDto.getMembershipId(),
-//                clubCardDto.getPersonalDiscount(), clubCardDto.getSessionsLeft());
-//    }
+    public ClubCard clubCardResponseToClubCard(ClubCardResponse clubCardResponse){
+        Optional<Membership> optionalMembership = membershipRepository
+                .findById(clubCardResponse.getMembershipId());
+        return optionalMembership.map((membership) -> {
+            ClubCard clubCard = new ClubCard();
+            clubCard.setPersonalDiscount(clubCard.getPersonalDiscount());
+            clubCard.setSessionsLeft(clubCard.getSessionsLeft());
+            clubCard.setMembership(membership);
+            return clubCard;
+        }).orElseThrow(() ->
+                new MembershipNotFoundException(clubCardResponse.getMembershipId()));
+    }
 
-    public ClubCardResponse clubCardToClubCardDto(ClubCard clubCard){
+    public ClubCard clubCardRequestToClubCard(ClubCardRequest clubCardRequest){
+        Optional<Membership> optionalMembership = membershipRepository
+                .findById(clubCardRequest.getMembershipId());
+        return optionalMembership.map((membership) -> {
+            ClubCard clubCard = new ClubCard();
+            clubCard.setPersonalDiscount(clubCardRequest.getPersonalDiscount());
+            clubCard.setSessionsLeft(clubCardRequest.getSessionsLeft());
+            clubCard.setMembership(membership);
+            return clubCard;
+        }).orElseThrow(() ->
+                new MembershipNotFoundException(clubCardRequest.getMembershipId()));
+    }
+
+    public ClubCardResponse clubCardToClubCardResponse(ClubCard clubCard){
         return new ClubCardResponse(clubCard.getClubCardId(), clubCard.getMembership().getMembershipId()
         , clubCard.getPersonalDiscount(), clubCard.getSessionsLeft());
     }
+
 }
