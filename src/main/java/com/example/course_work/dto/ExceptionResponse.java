@@ -1,4 +1,4 @@
-package com.example.course_work.controller;
+package com.example.course_work.dto;
 
 import lombok.*;
 

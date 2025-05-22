@@ -17,7 +17,7 @@ public class ClubCard {
     @Column(name = "club_card_id")
     private Long clubCardId;
 
-    @ManyToOne( fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "membership_id")
     private Membership membership;
 
@@ -26,5 +26,4 @@ public class ClubCard {
 
     @Column(name = "sessions_left", nullable = false)
     private Integer sessionsLeft;
-
 }

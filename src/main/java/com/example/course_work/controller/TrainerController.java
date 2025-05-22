@@ -3,6 +3,7 @@ package com.example.course_work.controller;
 import com.example.course_work.dto.TrainerRequest;
 import com.example.course_work.dto.TrainerResponse;
 import com.example.course_work.service.impl.TrainerService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,12 +34,12 @@ public class TrainerController {
 
     @PostMapping("/")
     @ResponseStatus(value = HttpStatus.CREATED)
-    public ResponseEntity<TrainerResponse> createTrainer(@RequestBody TrainerRequest trainerRequest){
+    public ResponseEntity<TrainerResponse> createTrainer(@Valid  @RequestBody TrainerRequest trainerRequest){
         return ResponseEntity.ok(trainerService.save(trainerRequest));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<TrainerResponse> updateTrainer(@PathVariable Long id, @RequestBody TrainerRequest trainerRequest){
+    public ResponseEntity<TrainerResponse> updateTrainer(@PathVariable Long id, @Valid @RequestBody TrainerRequest trainerRequest){
         return ResponseEntity.ok(trainerService.update(id, trainerRequest));
     }
 

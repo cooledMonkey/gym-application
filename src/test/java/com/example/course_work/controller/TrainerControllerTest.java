@@ -46,7 +46,7 @@ class TrainerControllerTest {
         Long trainerId = 1L;
         LocalDate birthDate = LocalDate.of(1988, Month.MAY, 30);
         TrainerResponse trainerResponse = new TrainerResponse("Зина", "Демешкина", "",
-                "zinakorzina@.gmail.com", "79874792176", birthDate);
+                "zinakorzina@gmail.com", "79874792176", birthDate);
         when(trainerService.findById(trainerId)).thenReturn(trainerResponse);
         mockMvc.perform(get("/api/trainers/{id}", trainerId))
                 .andExpect(status().isOk())
@@ -54,7 +54,7 @@ class TrainerControllerTest {
                 .andExpect(jsonPath("firstName").value("Зина"))
                 .andExpect(jsonPath("lastName").value("Демешкина"))
                 .andExpect(jsonPath("patronymic").value(""))
-                .andExpect(jsonPath("email").value("zinakorzina@.gmail.com"))
+                .andExpect(jsonPath("email").value("zinakorzina@gmail.com"))
                 .andExpect(jsonPath("phoneNumber").value("79874792176"))
                 .andExpect(jsonPath("birthDate").value("1988-05-30"));
         verify(trainerService, times(1)).findById(trainerId);
@@ -64,9 +64,9 @@ class TrainerControllerTest {
     public void testCreateTrainer() throws Exception{
         LocalDate birthDate = LocalDate.of(1988, Month.MAY, 30);
         TrainerRequest trainerRequest = new TrainerRequest("Зина", "Демешкина", "",
-                "zinakorzina@.gmail.com", "79874792176", birthDate);
+                "zinakorzina@gmail.com", "79874792176", birthDate);
         TrainerResponse trainerResponse = new TrainerResponse("Зина", "Демешкина", "",
-                "zinakorzina@.gmail.com", "79874792176", birthDate);
+                "zinakorzina@gmail.com", "79874792176", birthDate);
         when(trainerService.save(trainerRequest)).thenReturn(trainerResponse);
         mockMvc.perform(post("/api/trainers/")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -76,7 +76,7 @@ class TrainerControllerTest {
                 .andExpect(jsonPath("firstName").value("Зина"))
                 .andExpect(jsonPath("lastName").value("Демешкина"))
                 .andExpect(jsonPath("patronymic").value(""))
-                .andExpect(jsonPath("email").value("zinakorzina@.gmail.com"))
+                .andExpect(jsonPath("email").value("zinakorzina@gmail.com"))
                 .andExpect(jsonPath("phoneNumber").value("79874792176"))
                 .andExpect(jsonPath("birthDate").value("1988-05-30"));
         verify(trainerService, times(1)).save(trainerRequest);
@@ -87,9 +87,9 @@ class TrainerControllerTest {
         Long trainerId = 1L;
         LocalDate birthDate = LocalDate.of(1988, Month.MAY, 30);
         TrainerRequest trainerRequest = new TrainerRequest("Зина", "Демешкина", "",
-                "zinakorzina@.gmail.com", "79874792176", birthDate);
+                "zinakorzina@gmail.com", "79874792176", birthDate);
         TrainerResponse trainerResponse = new TrainerResponse("Зина", "Демешкина", "",
-                "zinakorzina@.gmail.com", "79874792176", birthDate);
+                "zinakorzina@gmail.com", "79874792176", birthDate);
         when(trainerService.update(trainerId, trainerRequest)).thenReturn(trainerResponse);
         mockMvc.perform(put("/api/trainers/{id}", trainerId)
                         .contentType(MediaType.APPLICATION_JSON)
@@ -99,7 +99,7 @@ class TrainerControllerTest {
                 .andExpect(jsonPath("firstName").value("Зина"))
                 .andExpect(jsonPath("lastName").value("Демешкина"))
                 .andExpect(jsonPath("patronymic").value(""))
-                .andExpect(jsonPath("email").value("zinakorzina@.gmail.com"))
+                .andExpect(jsonPath("email").value("zinakorzina@gmail.com"))
                 .andExpect(jsonPath("phoneNumber").value("79874792176"))
                 .andExpect(jsonPath("birthDate").value("1988-05-30"));
         verify(trainerService, times(1)).update(trainerId, trainerRequest);

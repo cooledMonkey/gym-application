@@ -21,9 +21,6 @@ public class Membership {
     @JoinColumn(name = "activity_type_id")
     private ActivityType activityType;
 
-//    @OneToMany(mappedBy = "membership", fetch = FetchType.LAZY)
-//    private List<ClubCard> clubCards;
-
     @Column(nullable = false)
     private Float cost;
 

@@ -5,6 +5,7 @@ import com.example.course_work.dto.ClubCardResponse;
 import com.example.course_work.model.ClubCard;
 import com.example.course_work.service.impl.ClientService;
 import com.example.course_work.service.impl.ClubCardService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -43,7 +44,7 @@ public class ClubCardController {
 //    }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ClubCardResponse> updateClubCard(@PathVariable Long id, @RequestBody ClubCardRequest updatedClubCardRequest){
+    public ResponseEntity<ClubCardResponse> updateClubCard(@PathVariable Long id, @Valid @RequestBody ClubCardRequest updatedClubCardRequest){
         return ResponseEntity.ok(clubCardService.update(id, updatedClubCardRequest));
     }
 

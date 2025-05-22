@@ -3,6 +3,7 @@ package com.example.course_work.controller;
 import com.example.course_work.dto.ActivityTypeRequest;
 import com.example.course_work.dto.ActivityTypeResponse;
 import com.example.course_work.service.impl.ActivityTypeService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,21 +35,20 @@ public class ActivityTypeController {
     }
 
     @PostMapping("/")
-    public ResponseEntity<ActivityTypeResponse> createActivityType(@RequestBody ActivityTypeRequest activityTypeRequest){
+    public ResponseEntity<ActivityTypeResponse> createActivityType(@Valid @RequestBody ActivityTypeRequest activityTypeRequest){
         return ResponseEntity.ok(activityTypeService.activityTypeToActivityTypeResponse(activityTypeService
                 .save(activityTypeService.activityTypeRequestToActivityType(activityTypeRequest))));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<ActivityTypeResponse> updateActivityType(@PathVariable Long id
-            , @RequestBody ActivityTypeRequest activityTypeRequest){
+            , @Valid @RequestBody ActivityTypeRequest activityTypeRequest){
         return ResponseEntity.ok(activityTypeService.activityTypeToActivityTypeResponse(activityTypeService
                 .update(id, activityTypeService.activityTypeRequestToActivityType(activityTypeRequest))));
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    //409 при наличии связанных таблиц?
     public void deleteActivityType(@PathVariable Long id){
         activityTypeService.delete(id);
     }

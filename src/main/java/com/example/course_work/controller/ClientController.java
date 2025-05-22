@@ -7,6 +7,7 @@ import com.example.course_work.exception.ClientNotFoundException;
 import com.example.course_work.model.Client;
 import com.example.course_work.service.impl.ClientService;
 import com.example.course_work.service.impl.ClubCardService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -53,12 +54,12 @@ public class ClientController {
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    public ClientResponse registerClient(@RequestBody RegisterClientRequest registerClientRequest) {
+    public ClientResponse registerClient(@Valid  @RequestBody RegisterClientRequest registerClientRequest) {
         return clientService.createClient(registerClientRequest);
     }
 
     @PutMapping("/{id}")
-    public ClientResponse updateClient(@PathVariable Long id, @RequestBody ClientRequest updateClientRequest) {
+    public ClientResponse updateClient(@PathVariable Long id, @Valid @RequestBody ClientRequest updateClientRequest) {
         return clientService.clientToClientResponse(clientService.update(
                 id, updateClientRequest));
     }
