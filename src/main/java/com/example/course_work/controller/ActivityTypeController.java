@@ -24,27 +24,22 @@ public class ActivityTypeController {
 
     @GetMapping("/")
     public ResponseEntity<List<ActivityTypeResponse>> getActivityType(){
-        return ResponseEntity.ok(activityTypeService.findAll().stream()
-                .map(activityTypeService::activityTypeToActivityTypeResponse).toList());
+        return ResponseEntity.ok(activityTypeService.findAll());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ActivityTypeResponse> getActivityTypeById(@PathVariable Long id){
-        return ResponseEntity.ok(activityTypeService.activityTypeToActivityTypeResponse(activityTypeService
-                .findById(id)));
+        return ResponseEntity.ok(activityTypeService.findById(id));
     }
 
     @PostMapping("/")
     public ResponseEntity<ActivityTypeResponse> createActivityType(@Valid @RequestBody ActivityTypeRequest activityTypeRequest){
-        return ResponseEntity.ok(activityTypeService.activityTypeToActivityTypeResponse(activityTypeService
-                .save(activityTypeService.activityTypeRequestToActivityType(activityTypeRequest))));
-    }
+        return ResponseEntity.ok(activityTypeService.save(activityTypeRequest));}
 
     @PutMapping("/{id}")
     public ResponseEntity<ActivityTypeResponse> updateActivityType(@PathVariable Long id
             , @Valid @RequestBody ActivityTypeRequest activityTypeRequest){
-        return ResponseEntity.ok(activityTypeService.activityTypeToActivityTypeResponse(activityTypeService
-                .update(id, activityTypeService.activityTypeRequestToActivityType(activityTypeRequest))));
+        return ResponseEntity.ok(activityTypeService.update(id, activityTypeRequest));
     }
 
     @DeleteMapping("/{id}")

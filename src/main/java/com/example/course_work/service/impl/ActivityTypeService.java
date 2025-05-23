@@ -2,6 +2,7 @@ package com.example.course_work.service.impl;
 
 import com.example.course_work.dto.ActivityTypeRequest;
 import com.example.course_work.dto.ActivityTypeResponse;
+import com.example.course_work.exception.ActivityTypeNotFoundException;
 import com.example.course_work.exception.TrainerNotFoundException;
 import com.example.course_work.model.ActivityType;
 import com.example.course_work.model.Trainer;
@@ -24,18 +25,26 @@ public class ActivityTypeService {
         this.trainerRepository = trainerRepository;
     }
 
-    public List<ActivityType> findAll(){return activityTypeRepository.findAll();}
+    public List<ActivityTypeResponse> findAll(){return
+            activityTypeRepository.findAll().stream().map(this::activityTypeToActivityTypeResponse).toList();}
 
-    public ActivityType findById(Long id){return activityTypeRepository.findById(id).orElse(null);}
+    public ActivityTypeResponse findById(Long id){
+        return activityTypeToActivityTypeResponse(activityTypeRepository.findById(id).orElseThrow(() ->
+                new ActivityTypeNotFoundException(id)));
+    }
 
-    public ActivityType save(ActivityType activityType){return activityTypeRepository.save(activityType);}
+    public ActivityTypeResponse save(ActivityTypeRequest activityTypeRequest){
+        return activityTypeToActivityTypeResponse(activityTypeRepository.save(
+                activityTypeRequestToActivityType(activityTypeRequest)));
+    }
 
-    public ActivityType update(Long id, ActivityType activityType){
+    public ActivityTypeResponse update(Long id, ActivityTypeRequest activityTypeRequest){
         if(!activityTypeRepository.existsById(id)){
             throw new IllegalArgumentException("Activity type not found with id: " + id);
         }
+        ActivityType activityType = activityTypeRequestToActivityType(activityTypeRequest);
         activityType.setActivityTypeId(id);
-        return activityTypeRepository.save(activityType);
+        return activityTypeToActivityTypeResponse(activityTypeRepository.save(activityType));
     }
 
     public void delete(Long id){activityTypeRepository.deleteById(id);}
