@@ -19,42 +19,40 @@ public class MembershipController {
     private final MembershipService membershipService;
 
     @Autowired
-    public MembershipController(MembershipService membershipService){
+    public MembershipController(MembershipService membershipService) {
         this.membershipService = membershipService;
     }
 
     @GetMapping("/")
-    public ResponseEntity<List<MembershipResponse>> getMemberships(){
-        List<Membership> memberships = membershipService.findAll();
-        return ResponseEntity.ok(memberships.stream().map(membershipService::membershipToMembershipResponse).toList());
+    public ResponseEntity<List<MembershipResponse>> getMemberships() {
+        return ResponseEntity.ok(membershipService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<MembershipResponse> getMembershipById(@PathVariable Long id){
-        return  ResponseEntity.ok(membershipService.membershipToMembershipResponse(membershipService.findById(id)));
+    public ResponseEntity<MembershipResponse> getMembershipById(@PathVariable Long id) {
+        return ResponseEntity.ok(membershipService.findById(id));
     }
 
     @PostMapping("/")
-    public ResponseEntity<MembershipResponse> createMembership(@Valid  @RequestBody MembershipRequest membershipRequest){
-        return ResponseEntity.ok(membershipService.membershipToMembershipResponse(membershipService
-                .save(membershipService.membershipRequestToMembership(membershipRequest))));
+    public ResponseEntity<MembershipResponse> createMembership(@Valid @RequestBody MembershipRequest membershipRequest)
+    {
+        return ResponseEntity.ok(membershipService.save(membershipRequest));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<MembershipResponse> updateMembership(@PathVariable Long id
-            , @Valid @RequestBody MembershipRequest membershipRequest){
-        return ResponseEntity.ok(membershipService.membershipToMembershipResponse(membershipService
-                .update(id, membershipService.membershipRequestToMembership(membershipRequest))));
+            , @Valid @RequestBody MembershipRequest membershipRequest) {
+        return ResponseEntity.ok(membershipService.update(id, membershipRequest));
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteMembership(@PathVariable Long id){
+    public void deleteMembership(@PathVariable Long id) {
         membershipService.delete(id);
     }
 
-    @GetMapping("/get-membership-info")
-    public ResponseEntity<List<MembershipInfoDto>> getMembershipsInfo(){
+    @GetMapping("/membership-info")
+    public ResponseEntity<List<MembershipInfoDto>> getMembershipsInfo() {
         return ResponseEntity.ok(membershipService.getMembershipsInfo());
     }
 }

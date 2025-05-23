@@ -4,6 +4,7 @@ import com.example.course_work.dto.MembershipInfoDto;
 import com.example.course_work.dto.MembershipRequest;
 import com.example.course_work.dto.MembershipResponse;
 import com.example.course_work.exception.ActivityTypeNotFoundException;
+import com.example.course_work.exception.MembershipNotFoundException;
 import com.example.course_work.model.ActivityType;
 import com.example.course_work.model.Membership;
 import com.example.course_work.repository.ActivityTypeRepository;
@@ -26,18 +27,26 @@ public class MembershipService {
         this.activityTypeRepository = activityTypeRepository;
     }
 
-    public List<Membership> findAll(){return membershipRepository.findAll();}
+    public List<MembershipResponse> findAll(){return membershipRepository.findAll().stream()
+            .map(this::membershipToMembershipResponse).toList();}
 
-    public Membership findById(Long id){return membershipRepository.findById(id).orElse(null);}
+    public MembershipResponse findById(Long id){
+        return membershipToMembershipResponse(membershipRepository
+                .findById(id).orElseThrow(() -> new MembershipNotFoundException(id)));
+    }
 
-    public Membership save(Membership membership){return membershipRepository.save(membership);}
+    public MembershipResponse save(MembershipRequest membershipRequest){
+        return membershipToMembershipResponse(membershipRepository
+                .save(membershipRequestToMembership(membershipRequest)));
+    }
 
-    public Membership update(Long id, Membership membership){
+    public MembershipResponse update(Long id, MembershipRequest membershipRequest){
         if(!membershipRepository.existsById(id)){
             throw new IllegalArgumentException("Membership not found with id: " + id);
         }
+        Membership membership = membershipRequestToMembership(membershipRequest);
         membership.setMembershipId(id);
-        return membershipRepository.save(membership);
+        return membershipToMembershipResponse(membershipRepository.save(membership));
     }
 
     public void delete(Long id){membershipRepository.deleteById(id);}
