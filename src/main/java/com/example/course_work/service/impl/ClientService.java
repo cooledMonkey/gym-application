@@ -1,9 +1,9 @@
 package com.example.course_work.service.impl;
 
-import com.example.course_work.dto.ClientRequest;
+import com.example.course_work.dto.UpdateClientDto;
 import com.example.course_work.dto.ClientResponse;
 import com.example.course_work.dto.RegisterClientRequest;
-import com.example.course_work.exception.ClubCardNotFoundException;
+import com.example.course_work.exception.ClientNotFoundException;
 import com.example.course_work.exception.MembershipNotFoundException;
 import com.example.course_work.model.Client;
 import com.example.course_work.model.ClubCard;
@@ -57,12 +57,17 @@ public class ClientService {
         return clientToClientResponse(clientRepository.save(client));
     }
 
-    public Client update(Long id, ClientRequest updatedClientRequest) {
+    public Client update(Long id, UpdateClientDto updatedUpdateClientDto) {
         if (!clientRepository.existsById(id)) {
             throw new IllegalArgumentException("Client not found with id: " + id);
         }
-        Client client = clientRequestToClient(updatedClientRequest);
-        client.setClientId(id);
+        Client client = clientRepository.findById(id).orElseThrow(() -> new ClientNotFoundException(id));
+        client.setFirstName(updatedUpdateClientDto.getFirstName());
+        client.setLastName(updatedUpdateClientDto.getLastName());
+        client.setPatronymic(updatedUpdateClientDto.getPatronymic());
+        client.setEmail(updatedUpdateClientDto.getEmail());
+        client.setPhoneNumber(updatedUpdateClientDto.getPhoneNumber());
+        client.setBirthDate(updatedUpdateClientDto.getBirthDate());
         return clientRepository.save(client);
     }
 
@@ -76,22 +81,5 @@ public class ClientService {
         return new ClientResponse(client.getFirstName()
                 , client.getLastName(), client.getPatronymic(), client.getEmail()
                 , client.getPhoneNumber(), client.getBirthDate(), client.getClubCard().getClubCardId());
-    }
-
-    public Client clientRequestToClient(ClientRequest clientRequest) {
-        Optional<ClubCard> optionalClubCard = clubCardRepository
-                .findById(clientRequest.getClubCardId());
-        return optionalClubCard.map((clubCard) -> {
-            Client client = new Client();
-            client.setFirstName(clientRequest.getFirstName());
-            client.setLastName(clientRequest.getLastName());
-            client.setPatronymic(clientRequest.getPatronymic());
-            client.setEmail(clientRequest.getEmail());
-            client.setPhoneNumber(clientRequest.getPhoneNumber());
-            client.setBirthDate(clientRequest.getBirthDate());
-            client.setClubCard(clubCard);
-            return client;
-        }).orElseThrow(() ->
-                new ClubCardNotFoundException(clientRequest.getClubCardId()));
     }
 }

@@ -1,29 +1,35 @@
 package com.example.course_work.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.validator.constraints.Length;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 @Getter
 @Setter
 @AllArgsConstructor
+@Schema(description = "Сущность для регистрации пользователя")
 public class RegisterClientRequest {
     @NotBlank(message = "Имя не может состоять из одних пробелов")
     private String firstName;
     @NotBlank(message = "Фамилия не может состоять из одних пробелов")
     private String lastName;
     private String patronymic;
+    @Schema(example = "example@gmail.com")
     @Email(message = "Email некорректный")
     private String email;
+    @Schema(example = "89876543210")
     @Length(min = 11, max = 11, message = "Номер телефона должен состоять из 11 цифр")
     @Pattern(regexp = "^[0-9]+$", message = "Номер телефона должен содержать только цифры")
     private String phoneNumber;
+    @Schema(example = "2000-01-01")
     @Past(message = "Дата рождения не должна быть в будущем времени")
-    private Date birthDate;
+    private LocalDate birthDate;
+    @Schema(example = "1")
     @NotNull
     private Long membershipId;
 }
