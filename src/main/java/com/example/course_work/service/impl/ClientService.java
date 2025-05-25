@@ -1,8 +1,8 @@
 package com.example.course_work.service.impl;
 
-import com.example.course_work.dto.UpdateClientDto;
 import com.example.course_work.dto.ClientResponse;
 import com.example.course_work.dto.RegisterClientRequest;
+import com.example.course_work.dto.UpdateClientDto;
 import com.example.course_work.exception.ClientNotFoundException;
 import com.example.course_work.exception.MembershipNotFoundException;
 import com.example.course_work.model.Client;
@@ -32,9 +32,14 @@ public class ClientService {
         this.membershipRepository = membershipRepository;
     }
 
-    public List<Client> findAll() {return clientRepository.findAll();}
+    public List<ClientResponse> findAll() {
+        return clientRepository.findAll().stream().map(this::clientToClientResponse).toList();
+    }
 
-    public Client findById(Long id) {return clientRepository.findById(id).orElse(null);}
+    public ClientResponse findById(Long id) {
+        Client client = clientRepository.findById(id).orElseThrow(() -> new ClientNotFoundException(id));
+        return clientToClientResponse(client);
+    }
 
     public ClientResponse createClient(RegisterClientRequest registerClientRequest) {
         Long membershipId = registerClientRequest.getMembershipId();
@@ -57,7 +62,7 @@ public class ClientService {
         return clientToClientResponse(clientRepository.save(client));
     }
 
-    public Client update(Long id, UpdateClientDto updatedUpdateClientDto) {
+    public ClientResponse update(Long id, UpdateClientDto updatedUpdateClientDto) {
         if (!clientRepository.existsById(id)) {
             throw new IllegalArgumentException("Client not found with id: " + id);
         }
@@ -68,13 +73,15 @@ public class ClientService {
         client.setEmail(updatedUpdateClientDto.getEmail());
         client.setPhoneNumber(updatedUpdateClientDto.getPhoneNumber());
         client.setBirthDate(updatedUpdateClientDto.getBirthDate());
-        return clientRepository.save(client);
+        return clientToClientResponse(clientRepository.save(client));
     }
 
-    public void deleteById(Long id) {clientRepository.deleteById(id);}
+    public void deleteById(Long id) {
+        clientRepository.deleteById(id);
+    }
 
-    public List<Client> findClientsWithZeroSessions() {
-        return clientRepository.findClientsWithZeroSessions();
+    public List<ClientResponse> findClientsWithZeroSessions() {
+        return clientRepository.findClientsWithZeroSessions().stream().map(this::clientToClientResponse).toList();
     }
 
     public ClientResponse clientToClientResponse(Client client) {

@@ -1,10 +1,8 @@
 package com.example.course_work.controller;
 
-import com.example.course_work.dto.UpdateClientDto;
 import com.example.course_work.dto.ClientResponse;
 import com.example.course_work.dto.RegisterClientRequest;
-import com.example.course_work.exception.ClientNotFoundException;
-import com.example.course_work.model.Client;
+import com.example.course_work.dto.UpdateClientDto;
 import com.example.course_work.service.impl.ClientService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -16,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/clients")
@@ -33,30 +30,20 @@ public class ClientController {
     @Operation(summary = "Получить всех клиентов")
     @GetMapping("/")
     public ResponseEntity<List<ClientResponse>> getAllClients() {
-        List<Client> clients = clientService.findAll();
-        List<ClientResponse> clientsDto = clients.stream()
-                .map(clientService::clientToClientResponse).toList();
-        return ResponseEntity.ok(clientsDto);
+        return ResponseEntity.ok(clientService.findAll());
     }
 
     @Operation(summary = "Получить клиента по id")
     @GetMapping("/{id}")
     public ResponseEntity<ClientResponse> getClient(@PathVariable
-            @Parameter(description = "Id клиента") Long id) {
-        Optional<Client> clientOptional = Optional.ofNullable(clientService.findById(id));
-        return clientOptional.map(client -> ResponseEntity.ok(
-                clientService.clientToClientResponse(client)
-        )).orElseThrow(() ->
-                new ClientNotFoundException(id));
+                                                    @Parameter(description = "Id клиента") Long id) {
+        return ResponseEntity.ok(clientService.findById(id));
     }
 
     @Operation(summary = "Получить всех клиентов у которых не осталось посещений")
     @GetMapping("/has-zero-sessions")
     public ResponseEntity<List<ClientResponse>> getClientsWithZeroSessions() {
-        List<Client> clients = clientService.findClientsWithZeroSessions();
-        List<ClientResponse> clientsDto = clients.stream()
-                .map(clientService::clientToClientResponse).toList();
-        return ResponseEntity.ok(clientsDto);
+        return ResponseEntity.ok(clientService.findClientsWithZeroSessions());
     }
 
     @Operation(summary = "Регистрация клиента",
@@ -69,9 +56,9 @@ public class ClientController {
 
     @Operation(summary = "Обновить ифнормацию о клиенте")
     @PutMapping("/{id}")
-    public ClientResponse updateClient(@PathVariable Long id, @Valid @RequestBody UpdateClientDto updateUpdateClientDto) {
-        return clientService.clientToClientResponse(clientService.update(
-                id, updateUpdateClientDto));
+    public ClientResponse updateClient(@PathVariable Long id,
+                                       @Valid @RequestBody UpdateClientDto updateUpdateClientDto) {
+        return clientService.update(id, updateUpdateClientDto);
     }
 
     @Operation(summary = "Удалить информацию о клиенте")
