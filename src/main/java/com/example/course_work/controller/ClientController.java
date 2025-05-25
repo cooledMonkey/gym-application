@@ -6,7 +6,6 @@ import com.example.course_work.dto.RegisterClientRequest;
 import com.example.course_work.exception.ClientNotFoundException;
 import com.example.course_work.model.Client;
 import com.example.course_work.service.impl.ClientService;
-import com.example.course_work.service.impl.ClubCardService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -27,7 +26,7 @@ public class ClientController {
     private final ClientService clientService;
 
     @Autowired
-    public ClientController(ClientService clientService, ClubCardService clubCardService) {
+    public ClientController(ClientService clientService) {
         this.clientService = clientService;
     }
 

@@ -1,5 +1,6 @@
 package com.example.course_work.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -28,6 +29,7 @@ public class TrainerRequest {
     @Pattern(regexp = "^[0-9]+$", message = "Номер телефона должен содержать только цифры")
     private String phoneNumber;
     @Schema(example = "2000-01-01")
+    @JsonFormat(pattern = "yyyy-MM-dd")
     @Past(message = "Дата рождения не должна быть в будущем времени")
     private LocalDate birthDate;
 }

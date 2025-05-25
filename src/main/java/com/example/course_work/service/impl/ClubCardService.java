@@ -2,6 +2,7 @@ package com.example.course_work.service.impl;
 
 import com.example.course_work.dto.ClubCardRequest;
 import com.example.course_work.dto.ClubCardResponse;
+import com.example.course_work.exception.ClubCardNotFoundException;
 import com.example.course_work.exception.MembershipNotFoundException;
 import com.example.course_work.model.ClubCard;
 import com.example.course_work.model.Membership;
@@ -24,9 +25,14 @@ public class ClubCardService {
         this.membershipRepository = membershipRepository;
     }
 
-    public List<ClubCard> findAll(){return clubCardRepository.findAll();}
+    public List<ClubCardResponse> findAll(){
+        return clubCardRepository.findAll().stream().map(this::clubCardToClubCardResponse).toList();
+    }
 
-    public ClubCard findById(Long id){return clubCardRepository.findById(id).orElse(null);}
+    public ClubCardResponse findById(Long id){
+        ClubCard clubCard = clubCardRepository.findById(id).orElseThrow(() -> new ClubCardNotFoundException(id));
+        return clubCardToClubCardResponse(clubCard);
+    }
 
     public ClubCardResponse save(ClubCardRequest clubCardRequest){
         return clubCardToClubCardResponse(clubCardRepository.save(clubCardRequestToClubCard(clubCardRequest)));
@@ -42,19 +48,6 @@ public class ClubCardService {
     }
 
     public void delete(Long id){clubCardRepository.deleteById(id);}
-
-    public ClubCard clubCardResponseToClubCard(ClubCardResponse clubCardResponse){
-        Optional<Membership> optionalMembership = membershipRepository
-                .findById(clubCardResponse.getMembershipId());
-        return optionalMembership.map((membership) -> {
-            ClubCard clubCard = new ClubCard();
-            clubCard.setPersonalDiscount(clubCard.getPersonalDiscount());
-            clubCard.setSessionsLeft(clubCard.getSessionsLeft());
-            clubCard.setMembership(membership);
-            return clubCard;
-        }).orElseThrow(() ->
-                new MembershipNotFoundException(clubCardResponse.getMembershipId()));
-    }
 
     public ClubCard clubCardRequestToClubCard(ClubCardRequest clubCardRequest){
         Optional<Membership> optionalMembership = membershipRepository

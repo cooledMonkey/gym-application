@@ -2,12 +2,14 @@ package com.example.course_work.dto;
 
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 @AllArgsConstructor
+@Data
 public class ClubCardRequest {
     private Long membershipId;
     private Float personalDiscount;

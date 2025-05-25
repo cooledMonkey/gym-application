@@ -1,5 +1,6 @@
 package com.example.course_work.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,6 +19,7 @@ public class TrainerResponse {
     private String email;
     @Schema(example = "89876543210")
     private String phoneNumber;
+    @JsonFormat(pattern = "yyyy-MM-dd")
     @Schema(example = "2001-01-01")
     private LocalDate birthDate;
 }
