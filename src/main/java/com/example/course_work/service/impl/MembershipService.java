@@ -42,7 +42,7 @@ public class MembershipService {
 
     public MembershipResponse update(Long id, MembershipRequest membershipRequest){
         if(!membershipRepository.existsById(id)){
-            throw new IllegalArgumentException("Membership not found with id: " + id);
+            throw new MembershipNotFoundException(id);
         }
         Membership membership = membershipRequestToMembership(membershipRequest);
         membership.setMembershipId(id);
@@ -64,11 +64,9 @@ public class MembershipService {
         Optional<ActivityType> optionalActivityType = activityTypeRepository.findById(membershipRequest.getActivityTypeId());
         return optionalActivityType.map(activityType -> {
             Membership membership = new Membership();
-            //membership.setMembershipId(membershipRequest.getMembershipId());
             membership.setCost(membershipRequest.getCost());
             membership.setSessionsNumber(membershipRequest.getSessionsNumber());
             membership.setActivityType(activityType);
-            //membership.setClubCards(List.of());
             return membership;
         }).orElseThrow(() -> new ActivityTypeNotFoundException(membershipRequest.getActivityTypeId()));
     }
@@ -77,7 +75,6 @@ public class MembershipService {
         Optional<ActivityType> optionalActivityType = activityTypeRepository.findById(membershipResponse.getActivityTypeId());
         return optionalActivityType.map(activityType -> {
             Membership membership = new Membership();
-            //membership.setMembershipId(membershipResponse.getMembershipId());
             membership.setCost(membershipResponse.getCost());
             membership.setSessionsNumber(membershipResponse.getSessionsNumber());
             membership.setActivityType(activityType);

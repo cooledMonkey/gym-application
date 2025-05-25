@@ -40,7 +40,7 @@ public class ActivityTypeService {
 
     public ActivityTypeResponse update(Long id, ActivityTypeRequest activityTypeRequest){
         if(!activityTypeRepository.existsById(id)){
-            throw new IllegalArgumentException("Activity type not found with id: " + id);
+            throw new ActivityTypeNotFoundException(id);
         }
         ActivityType activityType = activityTypeRequestToActivityType(activityTypeRequest);
         activityType.setActivityTypeId(id);

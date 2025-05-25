@@ -32,7 +32,7 @@ public class TrainerService {
 
     public TrainerResponse update(Long id, TrainerRequest trainerRequest){
         if(!trainerRepository.existsById(id)){
-            throw new IllegalArgumentException("Trainer not found with id: " + id);
+            throw new TrainerNotFoundException(id);
         }
         Trainer trainer = trainerRequestToTrainer(trainerRequest);
         trainer.setTrainerId(id);

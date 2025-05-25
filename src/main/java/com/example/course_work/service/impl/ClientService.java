@@ -64,7 +64,7 @@ public class ClientService {
 
     public ClientResponse update(Long id, UpdateClientDto updatedUpdateClientDto) {
         if (!clientRepository.existsById(id)) {
-            throw new IllegalArgumentException("Client not found with id: " + id);
+            throw new ClientNotFoundException(id);
         }
         Client client = clientRepository.findById(id).orElseThrow(() -> new ClientNotFoundException(id));
         client.setFirstName(updatedUpdateClientDto.getFirstName());

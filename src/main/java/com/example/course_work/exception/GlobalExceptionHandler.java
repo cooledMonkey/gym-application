@@ -4,6 +4,7 @@ import com.example.course_work.dto.ExceptionResponse;
 import io.swagger.v3.oas.annotations.Hidden;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -16,7 +17,6 @@ import java.util.Map;
 @Hidden
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-    //TODO HttpMessageNotReadableException
     @ExceptionHandler(ClientNotFoundException.class)
     public ResponseEntity<ExceptionResponse> handleException(ClientNotFoundException e) {
         ExceptionResponse response = new ExceptionResponse(e.getMessage());
@@ -51,6 +51,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ObjectRemovalDenied.class)
     public ResponseEntity<ExceptionResponse> handleException(ObjectRemovalDenied e){
         ExceptionResponse response = new ExceptionResponse(e.getMessage());
+        return new ResponseEntity<>(response, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ExceptionResponse> handleException(){
+        ExceptionResponse response = new ExceptionResponse("Введите корректные значения");
         return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }
 

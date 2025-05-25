@@ -40,7 +40,7 @@ public class ClubCardService {
 
     public ClubCardResponse update(Long id, ClubCardRequest updatedClubCardRequest){
         if(!clubCardRepository.existsById(id)){
-            throw new IllegalArgumentException("Club card not found with id: " + id);
+            throw new ClubCardNotFoundException(id);
         }
         ClubCard clubCard = clubCardRequestToClubCard(updatedClubCardRequest);
         clubCard.setClubCardId(id);
