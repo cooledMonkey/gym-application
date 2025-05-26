@@ -2,6 +2,6 @@ package com.example.course_work.exception;
 
 public class ObjectRemovalDenied extends RuntimeException {
     public ObjectRemovalDenied() {
-        super("Сannot be deleted because this object has dependent objects");
+        super("Невозможно удалить, так как у этого объекта есть зависимые объекты");
     }
 }

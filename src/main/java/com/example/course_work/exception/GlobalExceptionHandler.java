@@ -55,7 +55,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ExceptionResponse> handleException(){
+    public ResponseEntity<ExceptionResponse> handleException(HttpMessageNotReadableException e){
         ExceptionResponse response = new ExceptionResponse("Введите корректные значения");
         return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }

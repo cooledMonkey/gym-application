@@ -44,6 +44,6 @@ public class LoggingAspect {
         String methodName = joinPoint.getSignature().getName();
         Object[] args = joinPoint.getArgs();
 
-        log.error("Возникла ошибка: {}", Arrays.toString(args));
+        log.error("An error occurred: {}", Arrays.toString(args));
     }
 }
