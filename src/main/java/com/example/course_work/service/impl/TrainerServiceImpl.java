@@ -5,31 +5,35 @@ import com.example.course_work.dto.TrainerResponse;
 import com.example.course_work.exception.TrainerNotFoundException;
 import com.example.course_work.model.Trainer;
 import com.example.course_work.repository.TrainerRepository;
+import com.example.course_work.service.TrainerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class TrainerService {
+public class TrainerServiceImpl implements TrainerService {
 
     private final TrainerRepository trainerRepository;
 
     @Autowired
-    public TrainerService(TrainerRepository trainerRepository){this.trainerRepository = trainerRepository;}
+    public TrainerServiceImpl(TrainerRepository trainerRepository){this.trainerRepository = trainerRepository;}
 
     public List<TrainerResponse> findAll(){
         return trainerRepository.findAll().stream().map(this::trainerToTrainerResponse).toList();
     }
 
+    @Override
     public TrainerResponse findById(Long id){
         return trainerToTrainerResponse(trainerRepository.findById(id).orElseThrow(() ->
                 new TrainerNotFoundException(id)));}
 
+    @Override
     public TrainerResponse save(TrainerRequest trainerRequest){
         return trainerToTrainerResponse(trainerRepository.save(trainerRequestToTrainer(trainerRequest)));
     }
 
+    @Override
     public TrainerResponse update(Long id, TrainerRequest trainerRequest){
         if(!trainerRepository.existsById(id)){
             throw new TrainerNotFoundException(id);
@@ -39,6 +43,7 @@ public class TrainerService {
         return trainerToTrainerResponse(trainerRepository.save(trainer));
     }
 
+    @Override
     public void delete(Long id){trainerRepository.deleteById(id);}
 
     public TrainerResponse trainerToTrainerResponse(Trainer trainer){

@@ -8,6 +8,7 @@ import com.example.course_work.model.ActivityType;
 import com.example.course_work.model.Trainer;
 import com.example.course_work.repository.ActivityTypeRepository;
 import com.example.course_work.repository.TrainerRepository;
+import com.example.course_work.service.ActivityTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,29 +16,33 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ActivityTypeService {
+public class ActivityTypeServiceImpl implements ActivityTypeService {
     private final ActivityTypeRepository activityTypeRepository;
     private final TrainerRepository trainerRepository;
 
     @Autowired
-    public ActivityTypeService(ActivityTypeRepository activityTypeRepository, TrainerRepository trainerRepository){
+    public ActivityTypeServiceImpl(ActivityTypeRepository activityTypeRepository, TrainerRepository trainerRepository){
         this.activityTypeRepository = activityTypeRepository;
         this.trainerRepository = trainerRepository;
     }
 
+    @Override
     public List<ActivityTypeResponse> findAll(){return
             activityTypeRepository.findAll().stream().map(this::activityTypeToActivityTypeResponse).toList();}
 
+    @Override
     public ActivityTypeResponse findById(Long id){
         return activityTypeToActivityTypeResponse(activityTypeRepository.findById(id).orElseThrow(() ->
                 new ActivityTypeNotFoundException(id)));
     }
 
+    @Override
     public ActivityTypeResponse save(ActivityTypeRequest activityTypeRequest){
         return activityTypeToActivityTypeResponse(activityTypeRepository.save(
                 activityTypeRequestToActivityType(activityTypeRequest)));
     }
 
+    @Override
     public ActivityTypeResponse update(Long id, ActivityTypeRequest activityTypeRequest){
         if(!activityTypeRepository.existsById(id)){
             throw new ActivityTypeNotFoundException(id);
@@ -47,6 +52,7 @@ public class ActivityTypeService {
         return activityTypeToActivityTypeResponse(activityTypeRepository.save(activityType));
     }
 
+    @Override
     public void delete(Long id){activityTypeRepository.deleteById(id);}
 
     public ActivityTypeResponse activityTypeToActivityTypeResponse(ActivityType activityType){

@@ -4,7 +4,7 @@ import com.example.course_work.dto.ClubCardRequest;
 import com.example.course_work.dto.ClubCardResponse;
 import com.example.course_work.exception.ClubCardNotFoundException;
 import com.example.course_work.exception.GlobalExceptionHandler;
-import com.example.course_work.service.impl.ClubCardService;
+import com.example.course_work.service.ClubCardService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

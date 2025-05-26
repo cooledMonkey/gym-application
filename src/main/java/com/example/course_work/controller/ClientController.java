@@ -3,7 +3,7 @@ package com.example.course_work.controller;
 import com.example.course_work.dto.ClientResponse;
 import com.example.course_work.dto.RegisterClientRequest;
 import com.example.course_work.dto.UpdateClientDto;
-import com.example.course_work.service.impl.ClientService;
+import com.example.course_work.service.ClientService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;

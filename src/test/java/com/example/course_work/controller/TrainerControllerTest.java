@@ -2,7 +2,7 @@ package com.example.course_work.controller;
 
 import com.example.course_work.dto.TrainerRequest;
 import com.example.course_work.dto.TrainerResponse;
-import com.example.course_work.service.impl.TrainerService;
+import com.example.course_work.service.TrainerService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.BeforeEach;

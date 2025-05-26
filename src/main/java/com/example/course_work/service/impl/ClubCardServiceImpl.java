@@ -8,6 +8,7 @@ import com.example.course_work.model.ClubCard;
 import com.example.course_work.model.Membership;
 import com.example.course_work.repository.ClubCardRepository;
 import com.example.course_work.repository.MembershipRepository;
+import com.example.course_work.service.ClubCardService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,29 +16,33 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ClubCardService {
+public class ClubCardServiceImpl implements ClubCardService {
     private final ClubCardRepository clubCardRepository;
     private final MembershipRepository membershipRepository;
 
     @Autowired
-    public ClubCardService(ClubCardRepository clubCardRepository, MembershipRepository membershipRepository){
+    public ClubCardServiceImpl(ClubCardRepository clubCardRepository, MembershipRepository membershipRepository){
         this.clubCardRepository = clubCardRepository;
         this.membershipRepository = membershipRepository;
     }
 
+    @Override
     public List<ClubCardResponse> findAll(){
         return clubCardRepository.findAll().stream().map(this::clubCardToClubCardResponse).toList();
     }
 
+    @Override
     public ClubCardResponse findById(Long id){
         ClubCard clubCard = clubCardRepository.findById(id).orElseThrow(() -> new ClubCardNotFoundException(id));
         return clubCardToClubCardResponse(clubCard);
     }
 
+    @Override
     public ClubCardResponse save(ClubCardRequest clubCardRequest){
         return clubCardToClubCardResponse(clubCardRepository.save(clubCardRequestToClubCard(clubCardRequest)));
     }
 
+    @Override
     public ClubCardResponse update(Long id, ClubCardRequest updatedClubCardRequest){
         if(!clubCardRepository.existsById(id)){
             throw new ClubCardNotFoundException(id);
@@ -47,6 +52,7 @@ public class ClubCardService {
         return clubCardToClubCardResponse(clubCardRepository.save(clubCard));
     }
 
+    @Override
     public void delete(Long id){clubCardRepository.deleteById(id);}
 
     public ClubCard clubCardRequestToClubCard(ClubCardRequest clubCardRequest){

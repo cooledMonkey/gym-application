@@ -2,14 +2,11 @@ package com.example.course_work.controller;
 
 import com.example.course_work.dto.ClubCardRequest;
 import com.example.course_work.dto.ClubCardResponse;
-import com.example.course_work.dto.ExceptionResponse;
-import com.example.course_work.exception.ClubCardNotFoundException;
-import com.example.course_work.service.impl.ClubCardService;
+import com.example.course_work.service.ClubCardService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

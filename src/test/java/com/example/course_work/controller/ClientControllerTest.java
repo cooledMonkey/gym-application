@@ -4,7 +4,7 @@ import com.example.course_work.dto.ClientResponse;
 import com.example.course_work.dto.RegisterClientRequest;
 import com.example.course_work.dto.UpdateClientDto;
 import com.example.course_work.exception.GlobalExceptionHandler;
-import com.example.course_work.service.impl.ClientService;
+import com.example.course_work.service.ClientService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.BeforeEach;

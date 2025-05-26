@@ -11,6 +11,7 @@ import com.example.course_work.model.Membership;
 import com.example.course_work.repository.ClientRepository;
 import com.example.course_work.repository.ClubCardRepository;
 import com.example.course_work.repository.MembershipRepository;
+import com.example.course_work.service.ClientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,29 +19,32 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ClientService {
+public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
     private final ClubCardRepository clubCardRepository;
     private final MembershipRepository membershipRepository;
 
     @Autowired
-    public ClientService(ClientRepository clientRepository, ClubCardRepository
+    public ClientServiceImpl(ClientRepository clientRepository, ClubCardRepository
             clubCardRepository, MembershipRepository membershipRepository) {
         this.clientRepository = clientRepository;
         this.clubCardRepository = clubCardRepository;
         this.membershipRepository = membershipRepository;
     }
 
+    @Override
     public List<ClientResponse> findAll() {
         return clientRepository.findAll().stream().map(this::clientToClientResponse).toList();
     }
 
+    @Override
     public ClientResponse findById(Long id) {
         Client client = clientRepository.findById(id).orElseThrow(() -> new ClientNotFoundException(id));
         return clientToClientResponse(client);
     }
 
+    @Override
     public ClientResponse createClient(RegisterClientRequest registerClientRequest) {
         Long membershipId = registerClientRequest.getMembershipId();
         Optional<Membership> optionalMembership = membershipRepository.findById(membershipId);
@@ -62,6 +66,7 @@ public class ClientService {
         return clientToClientResponse(clientRepository.save(client));
     }
 
+    @Override
     public ClientResponse update(Long id, UpdateClientDto updatedUpdateClientDto) {
         if (!clientRepository.existsById(id)) {
             throw new ClientNotFoundException(id);
@@ -76,10 +81,12 @@ public class ClientService {
         return clientToClientResponse(clientRepository.save(client));
     }
 
+    @Override
     public void deleteById(Long id) {
         clientRepository.deleteById(id);
     }
 
+    @Override
     public List<ClientResponse> findClientsWithZeroSessions() {
         return clientRepository.findClientsWithZeroSessions().stream().map(this::clientToClientResponse).toList();
     }

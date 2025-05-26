@@ -3,7 +3,7 @@ package com.example.course_work.controller;
 import com.example.course_work.dto.MembershipInfoDto;
 import com.example.course_work.dto.MembershipRequest;
 import com.example.course_work.dto.MembershipResponse;
-import com.example.course_work.service.impl.MembershipService;
+import com.example.course_work.service.MembershipService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

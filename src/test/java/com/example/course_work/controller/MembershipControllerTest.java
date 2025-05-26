@@ -3,7 +3,7 @@ package com.example.course_work.controller;
 import com.example.course_work.dto.MembershipInfoDto;
 import com.example.course_work.dto.MembershipRequest;
 import com.example.course_work.dto.MembershipResponse;
-import com.example.course_work.service.impl.MembershipService;
+import com.example.course_work.service.MembershipService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.BeforeEach;

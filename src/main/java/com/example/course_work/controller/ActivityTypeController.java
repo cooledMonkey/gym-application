@@ -2,7 +2,7 @@ package com.example.course_work.controller;
 
 import com.example.course_work.dto.ActivityTypeRequest;
 import com.example.course_work.dto.ActivityTypeResponse;
-import com.example.course_work.service.impl.ActivityTypeService;
+import com.example.course_work.service.ActivityTypeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
