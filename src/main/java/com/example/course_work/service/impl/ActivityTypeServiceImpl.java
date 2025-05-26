@@ -49,6 +49,7 @@ public class ActivityTypeServiceImpl implements ActivityTypeService {
         }
         ActivityType activityType = activityTypeRequestToActivityType(activityTypeRequest);
         activityType.setActivityTypeId(id);
+        activityType.setMemberships(activityTypeRepository.findById(id).get().getMemberships());
         return activityTypeToActivityTypeResponse(activityTypeRepository.save(activityType));
     }
 

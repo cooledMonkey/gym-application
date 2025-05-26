@@ -40,6 +40,7 @@ public class TrainerServiceImpl implements TrainerService {
         }
         Trainer trainer = trainerRequestToTrainer(trainerRequest);
         trainer.setTrainerId(id);
+        trainer.setActivityTypes(trainerRepository.findById(id).get().getActivityTypes());
         return trainerToTrainerResponse(trainerRepository.save(trainer));
     }
 

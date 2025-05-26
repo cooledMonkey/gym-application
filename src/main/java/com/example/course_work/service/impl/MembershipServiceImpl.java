@@ -51,6 +51,7 @@ public class MembershipServiceImpl implements MembershipService {
         }
         Membership membership = membershipRequestToMembership(membershipRequest);
         membership.setMembershipId(id);
+        membership.setClubCards(membershipRepository.findById(id).get().getClubCards());
         return membershipToMembershipResponse(membershipRepository.save(membership));
     }
 

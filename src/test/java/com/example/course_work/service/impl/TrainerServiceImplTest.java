@@ -99,6 +99,7 @@ class TrainerServiceImplTest {
                 LocalDate.of(1988, Month.MAY, 30), null);
         when(repo.existsById(id)).thenReturn(true);
         when(repo.save(trainer)).thenReturn(trainer);
+        when(repo.findById(id)).thenReturn(Optional.of(trainer));
         assertEquals(trainerResponse, trainerService.update(id, trainerRequest));
         verify(repo, times(1)).save(trainer);
     }
