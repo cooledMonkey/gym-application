@@ -13,6 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "trainers")
+@Data
 public class Trainer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
