@@ -38,7 +38,7 @@ public class Trainer {
     @Column(name = "birth_date")
     private LocalDate birthDate;
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "activityTypeId")
+    @OneToMany(cascade = CascadeType.PERSIST, mappedBy = "trainer")
     private List<ActivityType> activityTypes;
 
     @PreRemove

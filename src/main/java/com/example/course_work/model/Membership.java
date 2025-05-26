@@ -1,8 +1,12 @@
 package com.example.course_work.model;
 
+import com.example.course_work.exception.ObjectRemovalDenied;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Check;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -17,7 +21,7 @@ public class Membership {
     @Column(name = "membership_id")
     private Long membershipId;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.REMOVE)
+    @ManyToOne
     @JoinColumn(name = "activity_type_id")
     private ActivityType activityType;
 
@@ -26,4 +30,14 @@ public class Membership {
 
     @Column(name = "sessions_number", nullable = false)
     private Integer sessionsNumber;
+
+    @OneToMany(cascade = CascadeType.PERSIST, mappedBy = "membership")
+    private List<ClubCard> clubCards  = new ArrayList<>();
+
+    @PreRemove
+    public void checkReviewAssociationBeforeRemoval() {
+        if (!this.clubCards.isEmpty()) {
+                throw new ObjectRemovalDenied();
+        }
+    }
 }

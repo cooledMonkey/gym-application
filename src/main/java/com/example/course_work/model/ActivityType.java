@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -23,13 +24,13 @@ public class ActivityType {
     @Column(nullable = false, unique = true)
     private String name;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "trainer_id", nullable = false)
     private Trainer trainer;
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "membershipId")
+    @OneToMany(cascade = CascadeType.PERSIST, mappedBy = "activityType")
     @JsonIgnore
-    private List<Membership> memberships;
+    private List<Membership> memberships  = new ArrayList<>();
 
     @PreRemove
     public void checkReviewAssociationBeforeRemoval() {
