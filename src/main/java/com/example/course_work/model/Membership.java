@@ -8,6 +8,7 @@ import org.hibernate.annotations.Check;
 import java.util.ArrayList;
 import java.util.List;
 
+@Data
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,6 +17,13 @@ import java.util.List;
 @Table(name = "memberships")
 @Check(constraints = "cost >= 0 AND sessions_number >= 0")
 public class Membership {
+    public Membership(ActivityType activityType, Float cost, Integer sessionsNumber, List<ClubCard> clubCards) {
+        this.activityType = activityType;
+        this.cost = cost;
+        this.sessionsNumber = sessionsNumber;
+        this.clubCards = clubCards;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "membership_id")
