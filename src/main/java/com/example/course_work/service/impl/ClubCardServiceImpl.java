@@ -38,6 +38,13 @@ public class ClubCardServiceImpl implements ClubCardService {
     }
 
     @Override
+    public ClubCardResponse checkIn(Long id) {
+        ClubCard clubCard = clubCardRepository.findById(id).orElseThrow(() -> new ClubCardNotFoundException(id));
+        clubCard.setSessionsLeft(clubCard.getSessionsLeft() - 1);
+        return clubCardToClubCardResponse(clubCardRepository.save(clubCard));
+    }
+
+    @Override
     public ClubCardResponse update(Long id, ClubCardRequest updatedClubCardRequest){
         if(!clubCardRepository.existsById(id)){
             throw new ClubCardNotFoundException(id);

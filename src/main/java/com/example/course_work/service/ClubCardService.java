@@ -12,4 +12,6 @@ public interface ClubCardService {
     ClubCardResponse findById(Long id);
 
     ClubCardResponse update(Long id, ClubCardRequest updatedClubCardRequest);
+
+    ClubCardResponse checkIn(Long id);
 }

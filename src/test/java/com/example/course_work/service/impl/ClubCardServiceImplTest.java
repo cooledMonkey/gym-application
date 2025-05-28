@@ -91,4 +91,29 @@ class ClubCardServiceImplTest {
         assertThrows(ClubCardNotFoundException.class, () -> clubCardService.update(id, clubCardRequest));
         verify(clubCardRepository, times(0)).save(clubCard);
     }
+
+    @Test
+    void testCheckIn(){
+        Long id = 1L;
+        Membership membership = new Membership();
+        membership.setMembershipId(id);
+        ClubCardResponse clubCardResponse = new ClubCardResponse(id, id, 0F, 9);
+        ClubCard clubCard = new ClubCard(id, membership, 0F, 10);
+        ClubCard clubCardAfterCheckIn = new ClubCard(id, membership, 0F, 9);
+        when(clubCardRepository.save(clubCard)).thenReturn(clubCardAfterCheckIn);
+        when(clubCardRepository.findById(id)).thenReturn(Optional.of(clubCard));
+        assertEquals(clubCardResponse, clubCardService.checkIn(id));
+        verify(clubCardRepository, times(1)).save(clubCardAfterCheckIn);
+    }
+
+    @Test
+    void testCheckInIfNotExist(){
+        Long id = 1L;
+        Membership membership = new Membership();
+        membership.setMembershipId(id);
+        ClubCard clubCardAfterCheckIn = new ClubCard(id, membership, 0F, 9);
+        when(clubCardRepository.findById(id)).thenReturn(Optional.empty());
+        assertThrows(ClubCardNotFoundException.class, () -> clubCardService.checkIn(id));
+        verify(clubCardRepository, times(0)).save(clubCardAfterCheckIn);
+    }
 }

@@ -96,4 +96,20 @@ class ClubCardControllerTest {
         verify(clubCardService, times(1)).update(id, clubCardRequest);
     }
 
+    @Test
+    public void testCheckIn() throws Exception {
+        Long id = 1L;
+        ClubCardResponse clubCardResponse = new ClubCardResponse(id, id, 0F, 9);
+        when(clubCardService.checkIn(id)).thenReturn(clubCardResponse);
+        mockMvc.perform(post("/api/club-cards/{id}/check-in", id)
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("id").value(1))
+                .andExpect(jsonPath("membershipId").value(1))
+                .andExpect(jsonPath("personalDiscount").value(0))
+                .andExpect(jsonPath("sessionsLeft").value(9));
+        verify(clubCardService, times(1)).checkIn(id);
+    }
+
 }
