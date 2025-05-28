@@ -11,9 +11,5 @@ public interface ClubCardService {
 
     ClubCardResponse findById(Long id);
 
-    ClubCardResponse save(ClubCardRequest clubCardRequest);
-
     ClubCardResponse update(Long id, ClubCardRequest updatedClubCardRequest);
-
-    void delete(Long id);
 }

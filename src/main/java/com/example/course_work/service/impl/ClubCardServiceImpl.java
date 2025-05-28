@@ -38,11 +38,6 @@ public class ClubCardServiceImpl implements ClubCardService {
     }
 
     @Override
-    public ClubCardResponse save(ClubCardRequest clubCardRequest){
-        return clubCardToClubCardResponse(clubCardRepository.save(clubCardRequestToClubCard(clubCardRequest)));
-    }
-
-    @Override
     public ClubCardResponse update(Long id, ClubCardRequest updatedClubCardRequest){
         if(!clubCardRepository.existsById(id)){
             throw new ClubCardNotFoundException(id);
@@ -51,9 +46,6 @@ public class ClubCardServiceImpl implements ClubCardService {
         clubCard.setClubCardId(id);
         return clubCardToClubCardResponse(clubCardRepository.save(clubCard));
     }
-
-    @Override
-    public void delete(Long id){clubCardRepository.deleteById(id);}
 
     public ClubCard clubCardRequestToClubCard(ClubCardRequest clubCardRequest){
         Optional<Membership> optionalMembership = membershipRepository

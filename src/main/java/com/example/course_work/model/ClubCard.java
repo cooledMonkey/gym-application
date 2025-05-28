@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Check;
 
+@Data
 @Entity
 @Getter
 @Setter
@@ -22,7 +23,7 @@ public class ClubCard {
     private Membership membership;
 
     @Column(name = "personal_discount", nullable = false)
-    private Float personalDiscount;
+    private Float personalDiscount = 0F;
 
     @Column(name = "sessions_left", nullable = false)
     private Integer sessionsLeft;
