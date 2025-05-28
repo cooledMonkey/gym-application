@@ -51,7 +51,6 @@ public class ClientServiceImpl implements ClientService {
         ClubCard clubCardForClient = optionalMembership.map(membership -> {
             ClubCard clubCard = new ClubCard();
             clubCard.setMembership(membership);
-            clubCard.setPersonalDiscount(0F);
             clubCard.setSessionsLeft(membership.getSessionsNumber());
             return clubCardRepository.save(clubCard);
         }).orElseThrow(() -> new MembershipNotFoundException(membershipId));
@@ -67,17 +66,17 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public ClientResponse update(Long id, UpdateClientDto updatedUpdateClientDto) {
+    public ClientResponse update(Long id, UpdateClientDto updateClientDto) {
         if (!clientRepository.existsById(id)) {
             throw new ClientNotFoundException(id);
         }
         Client client = clientRepository.findById(id).orElseThrow(() -> new ClientNotFoundException(id));
-        client.setFirstName(updatedUpdateClientDto.getFirstName());
-        client.setLastName(updatedUpdateClientDto.getLastName());
-        client.setPatronymic(updatedUpdateClientDto.getPatronymic());
-        client.setEmail(updatedUpdateClientDto.getEmail());
-        client.setPhoneNumber(updatedUpdateClientDto.getPhoneNumber());
-        client.setBirthDate(updatedUpdateClientDto.getBirthDate());
+        client.setFirstName(updateClientDto.getFirstName());
+        client.setLastName(updateClientDto.getLastName());
+        client.setPatronymic(updateClientDto.getPatronymic());
+        client.setEmail(updateClientDto.getEmail());
+        client.setPhoneNumber(updateClientDto.getPhoneNumber());
+        client.setBirthDate(updateClientDto.getBirthDate());
         return clientToClientResponse(clientRepository.save(client));
     }
 

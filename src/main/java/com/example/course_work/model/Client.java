@@ -6,6 +6,7 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
+@Data
 @Setter
 @Getter
 @NoArgsConstructor
@@ -38,5 +39,15 @@ public class Client{
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JoinColumn(name = "club_card_id")
     private ClubCard clubCard;
+
+    public Client(String firstName, String lastName, String patronymic, String email, String phoneNumber, LocalDate birthDate, ClubCard clubCard) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.patronymic = patronymic;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.birthDate = birthDate;
+        this.clubCard = clubCard;
+    }
 }
 
