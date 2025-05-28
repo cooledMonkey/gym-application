@@ -32,8 +32,7 @@ public class ActivityTypeServiceImpl implements ActivityTypeService {
 
     @Override
     public ActivityTypeResponse findById(Long id){
-        return activityTypeToActivityTypeResponse(activityTypeRepository.findById(id).orElseThrow(() ->
-                new ActivityTypeNotFoundException(id)));
+        return activityTypeToActivityTypeResponse(activityTypeRepository.findById(id).orElseThrow(() -> new ActivityTypeNotFoundException(id)));
     }
 
     @Override

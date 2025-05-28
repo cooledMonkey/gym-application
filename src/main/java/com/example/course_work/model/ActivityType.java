@@ -33,6 +33,12 @@ public class ActivityType {
     @JsonIgnore
     private List<Membership> memberships  = new ArrayList<>();
 
+    public ActivityType(String name, Trainer trainer, List<Membership> memberships) {
+        this.name = name;
+        this.trainer = trainer;
+        this.memberships = memberships;
+    }
+
     @PreRemove
     public void checkReviewAssociationBeforeRemoval() {
         if (!this.memberships.isEmpty()) {
