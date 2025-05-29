@@ -2,6 +2,7 @@ package com.example.course_work.exception;
 
 import com.example.course_work.dto.ExceptionResponse;
 import io.swagger.v3.oas.annotations.Hidden;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -70,5 +71,19 @@ public class GlobalExceptionHandler {
             errors.put(fieldName, errorMessage);
         });
         return errors;
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ExceptionResponse> handleValidationExceptions(DataIntegrityViolationException e) {
+        ExceptionResponse response = new ExceptionResponse("Нарушается условие уникальности значения");
+        return new ResponseEntity<>(response, HttpStatus.CONFLICT);
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ExceptionResponse> handleExceptions(Exception e) {
+        ExceptionResponse response = new ExceptionResponse("Непредвиденная ошибка");
+        return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }
 }

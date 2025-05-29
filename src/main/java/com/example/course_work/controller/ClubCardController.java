@@ -41,7 +41,7 @@ public class ClubCardController {
         return ResponseEntity.ok(clubCardService.update(id, updatedClubCardRequest));
     }
 
-    @Operation(summary = "")
+    @Operation(summary = "Засчитать клиенту посещение")
     @PostMapping("/{id}/check-in")
     public ResponseEntity<ClubCardResponse> checkIn(@PathVariable Long id){
         return ResponseEntity.ok(clubCardService.checkIn(id));
