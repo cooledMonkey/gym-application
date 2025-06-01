@@ -14,9 +14,5 @@ public interface MembershipRepository extends JpaRepository<Membership, Long> {
             "m.cost, m.sessionsNumber) FROM Membership m JOIN m.activityType at " +
             "JOIN at.trainer t")
     List<MembershipInfoDto> getMembershipFullInfo();
-
-//    @Query("SELECT at.name, t.lastName, t.firstName, t.patronymic, " +
-//            "m.cost, m.sessionsNumber FROM Membership m JOIN m.activityType at " +
-//            "JOIN at.trainerId t")
 }
 
