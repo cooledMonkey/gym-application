@@ -5,6 +5,7 @@ import com.example.course_work.dto.ClubCardRequest;
 import com.example.course_work.dto.ClubCardResponse;
 import com.example.course_work.exception.ClubCardNotFoundException;
 import com.example.course_work.exception.MembershipNotFoundException;
+import com.example.course_work.exception.ZeroSessionsLeftException;
 import com.example.course_work.model.ClubCard;
 import com.example.course_work.model.Membership;
 import com.example.course_work.repository.ClubCardRepository;
@@ -57,6 +58,9 @@ public class ClubCardServiceImpl implements ClubCardService {
     @Override
     public ClubCardResponse checkIn(Long id) {
         ClubCard clubCard = clubCardRepository.findById(id).orElseThrow(() -> new ClubCardNotFoundException(id));
+        if(clubCard.getSessionsLeft() == 0){
+            throw new ZeroSessionsLeftException();
+        }
         clubCard.setSessionsLeft(clubCard.getSessionsLeft() - 1);
         return clubCardToClubCardResponse(clubCardRepository.save(clubCard));
     }

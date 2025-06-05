@@ -4,6 +4,7 @@ import com.example.course_work.dto.ClubCardRequest;
 import com.example.course_work.dto.ClubCardResponse;
 import com.example.course_work.exception.ClubCardNotFoundException;
 import com.example.course_work.exception.GlobalExceptionHandler;
+import com.example.course_work.exception.ZeroSessionsLeftException;
 import com.example.course_work.service.ClubCardService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -99,9 +100,9 @@ class ClubCardControllerTest {
     @Test
     public void testCheckIn() throws Exception {
         Long id = 1L;
-        ClubCardResponse clubCardResponse = new ClubCardResponse(id, id, 0F, 9);
+        ClubCardResponse clubCardResponse = new ClubCardResponse(id, id, 0.2F, 9);
         when(clubCardService.checkIn(id)).thenReturn(clubCardResponse);
-        mockMvc.perform(post("/api/club-cards/{id}/check-in", id)
+        mockMvc.perform(patch("/api/club-cards/{id}/check-in", id)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
@@ -109,6 +110,17 @@ class ClubCardControllerTest {
                 .andExpect(jsonPath("membershipId").value(1))
                 .andExpect(jsonPath("personalDiscount").value(0))
                 .andExpect(jsonPath("sessionsLeft").value(9));
+        verify(clubCardService, times(1)).checkIn(id);
+    }
+
+    @Test
+    public void testCheckInIfZero() throws Exception {
+        Long id = 1L;
+        ClubCardResponse clubCardResponse = new ClubCardResponse(id, id, 0.2F, 0);
+        when(clubCardService.checkIn(id)).thenThrow(ZeroSessionsLeftException.class);
+        mockMvc.perform(patch("/api/club-cards/{id}/check-in", id)
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isConflict());
         verify(clubCardService, times(1)).checkIn(id);
     }
 
