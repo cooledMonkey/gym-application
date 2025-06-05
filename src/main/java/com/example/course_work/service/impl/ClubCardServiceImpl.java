@@ -1,5 +1,6 @@
 package com.example.course_work.service.impl;
 
+import com.example.course_work.dto.ChangeMembershipRequest;
 import com.example.course_work.dto.ClubCardRequest;
 import com.example.course_work.dto.ClubCardResponse;
 import com.example.course_work.exception.ClubCardNotFoundException;
@@ -35,6 +36,22 @@ public class ClubCardServiceImpl implements ClubCardService {
     public ClubCardResponse findById(Long id){
         ClubCard clubCard = clubCardRepository.findById(id).orElseThrow(() -> new ClubCardNotFoundException(id));
         return clubCardToClubCardResponse(clubCard);
+    }
+
+    @Override
+    public ClubCardResponse changeMembership(Long id, ChangeMembershipRequest changeMembershipRequest) {
+        if(!clubCardRepository.existsById(id)){
+            throw new ClubCardNotFoundException(id);
+        }
+        ClubCard clubCard = clubCardRepository.findById(id).get();
+        var membership = membershipRepository.findById(changeMembershipRequest.getMembershipId()).orElseThrow(() ->
+                new MembershipNotFoundException(changeMembershipRequest.getMembershipId()));
+        clubCard.setMembership(membership);
+        if(clubCard.getPersonalDiscount() <= 0.2F){
+            clubCard.setPersonalDiscount(clubCard.getPersonalDiscount() + 0.05F);
+        }
+        clubCard.setSessionsLeft(membership.getSessionsNumber());
+        return clubCardToClubCardResponse((clubCardRepository.save(clubCard)));
     }
 
     @Override

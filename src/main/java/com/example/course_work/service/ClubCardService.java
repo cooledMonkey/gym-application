@@ -1,5 +1,6 @@
 package com.example.course_work.service;
 
+import com.example.course_work.dto.ChangeMembershipRequest;
 import com.example.course_work.dto.ClubCardRequest;
 import com.example.course_work.dto.ClubCardResponse;
 
@@ -14,4 +15,6 @@ public interface ClubCardService {
     ClubCardResponse update(Long id, ClubCardRequest updatedClubCardRequest);
 
     ClubCardResponse checkIn(Long id);
+
+    ClubCardResponse changeMembership(Long id, ChangeMembershipRequest changeMembershipRequest);
 }

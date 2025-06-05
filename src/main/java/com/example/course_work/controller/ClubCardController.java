@@ -1,5 +1,6 @@
 package com.example.course_work.controller;
 
+import com.example.course_work.dto.ChangeMembershipRequest;
 import com.example.course_work.dto.ClubCardRequest;
 import com.example.course_work.dto.ClubCardResponse;
 import com.example.course_work.service.ClubCardService;
@@ -45,5 +46,12 @@ public class ClubCardController {
     @PostMapping("/{id}/check-in")
     public ResponseEntity<ClubCardResponse> checkIn(@PathVariable Long id){
         return ResponseEntity.ok(clubCardService.checkIn(id));
+    }
+
+    @Operation(summary = "Поменять абонемент")
+    @PatchMapping("/{id}/change-membership")
+    public ResponseEntity<ClubCardResponse> changeMembership(@PathVariable Long id,
+                                                             @RequestBody ChangeMembershipRequest changeMembershipRequest){
+        return ResponseEntity.ok(clubCardService.changeMembership(id, changeMembershipRequest));
     }
 }
